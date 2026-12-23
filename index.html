@@ -178,6 +178,9 @@ nav {
 .stat-tile .big { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; color: var(--gl); line-height: 1; }
 .stat-tile .lbl { font-size: 13px; font-weight: 500; color: var(--cream); margin-top: 6px; }
 .stat-tile .sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.stats-source { max-width: 1100px; margin: 18px auto 0; font-size: 10.5px; color: var(--muted); line-height: 1.6; }
+.stats-source a { color: var(--slate); border-bottom: 1px solid rgba(155,168,200,0.3); }
+.stats-source a:hover { color: var(--gl); }
 
 /* FEATURES */
 .features { padding: 96px 5vw; background: var(--off); }
@@ -380,6 +383,16 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <p class="hero-note">Free during beta. Account required so your analyses save and sync across devices.</p>
 </section>
 
+
+<!-- MARKET CONTEXT: sourced figures only. Update when the next ACS / NAR reports come out. -->
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-tile reveal"><div class="big">50.2M</div><div class="lbl">Immigrants in the US</div><div class="sub">Foreign-born residents in 2024, the most on record. Lanvivo's audience: anyone whose path to homeownership goes through a visa, ITIN, or border crossing</div></div>
+    <div class="stat-tile reveal" style="transition-delay:.1s"><div class="big">$45.3B</div><div class="lbl">US homes bought by foreign buyers</div><div class="sub">67,100 existing homes from April 2025 to March 2026. Real estate that already changes hands across borders</div></div>
+    <div class="stat-tile reveal" style="transition-delay:.2s"><div class="big">56%</div><div class="lbl">Of those buyers already lived here</div><div class="sub">Recent immigrants and visa holders living in the US, the buyers Lanvivo is built for</div></div>
+  </div>
+  <p class="stats-source">Sources: <a href="https://www.census.gov/library/stories/2026/07/foreign-born-population-250-year-history.html" target="_blank" rel="noopener">U.S. Census Bureau, American Community Survey, 2024</a>; <a href="https://www.nar.realtor/newsroom/foreign-buyers-purchased-45-3-billion-worth-of-us-homes-from-april-25-to-march-26" target="_blank" rel="noopener">National Association of Realtors, 2026 International Transactions in U.S. Residential Real Estate</a>.</p>
+</section>
 
 <!-- FEATURES -->
 <section class="features" id="features">

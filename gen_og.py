@@ -86,8 +86,12 @@ for pill in pills:
 f_sn = get_font(34, bold=True)
 f_sl = get_font(11)
 
-# Market stats removed Dec 2026: the figures had no cited source.
-stats = []
+# Sourced figures (Dec 2026): Census ACS 2024; NAR 2026 International Transactions report.
+stats = [
+    ('50.2M', 'IMMIGRANTS IN THE US (2024)'),
+    ('$45.3B', 'HOMES BOUGHT BY FOREIGN BUYERS'),
+    ('56%', 'OF THEM ALREADY LIVED IN THE US'),
+]
 
 sy = H // 2 - 90
 for i, (num, label) in enumerate(stats):
