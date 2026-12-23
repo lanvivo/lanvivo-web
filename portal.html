@@ -2021,7 +2021,7 @@ body.dark .header-badge{background:rgba(200,148,42,0.15);border-color:rgba(200,1
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <div class="form-field">
                 <label>Vacancy rate <i class="info-tip">?<span class="tip-text">Percentage of the year the unit sits empty. Updated from Census data when you run the analysis. 6–8% is typical; raise it for slower markets.</span></i></label>
-                <div class="input-number"><input type="number" id="roi-vacancy" value="6.6" step="0.1" min="0" max="100" style="padding-right:32px"><span class="input-prefix" style="left:auto;right:10px;border-left:1px solid var(--rule);border-right:none;padding:0 8px">%</span></div>
+                <div class="input-number"><input type="number" id="roi-vacancy" value="6.6" oninput="this.dataset.userSet='1'" step="0.1" min="0" max="100" style="padding-right:32px"><span class="input-prefix" style="left:auto;right:10px;border-left:1px solid var(--rule);border-right:none;padding:0 8px">%</span></div>
               </div>
               <div class="form-field">
                 <label>Expense ratio <i class="info-tip">?<span class="tip-text">Operating expenses as % of gross rent. Covers maintenance, insurance, property tax, and PM fees. 40% is a common rule of thumb.</span></i></label>
@@ -2565,6 +2565,7 @@ const db = {
     const { data, error } = await supabase
       .from('saved_properties')
       .select('*')
+      .eq('user_id', currentUser.id)   // admins can read every row via RLS; only list this user's own
       .order('updated_at', { ascending: false });
     if (error) { console.error('listProperties error:', error); return []; }
     // Reshape database rows to the format the rest of the portal expects
@@ -2898,6 +2899,9 @@ const db = {
 // Fire-and-forget helpers that call Supabase Edge Functions to send transactional emails.
 // All calls are silent (never throw, never block the UI).
 const EDGE_BASE = `${SUPABASE_URL}/functions/v1`;
+// Preview builds (*.pages.dev) call a preview copy of market-score so a backend change
+// can be tested before it replaces the live function. lanvivo.com always uses market-score.
+const MARKET_SCORE_FN = (typeof location !== 'undefined' && /\.pages\.dev$/.test(location.hostname)) ? 'market-score-preview' : 'market-score';
 
 async function _getAccessToken() {
   try {
@@ -3093,6 +3097,8 @@ function loginUser(email, user) {
 
 async function handleLogout() {
   stopIdleTimer();
+  // Clear the user first so the session watcher doesn't read this sign-out as an expired session.
+  currentUser = null;
   await db.signOut();
   chatHistory = []; chatQueryCount = 0;
   document.getElementById('auth-screen').classList.add('active');
@@ -4449,7 +4455,8 @@ async function runROIAnalysis() {
   const downPct      = parseFloat(document.getElementById('roi-down')?.value) || 20;
   const term         = parseInt(document.getElementById('roi-term')?.value) || 30;
   const ratePct      = parseFloat(document.getElementById('roi-rate')?.value) || 7;
-  const vacPct       = parseFloat(document.getElementById('roi-vacancy')?.value) ?? 6.6;
+  let vacPct         = parseFloat(document.getElementById('roi-vacancy')?.value);
+  if (!isFinite(vacPct) || vacPct < 0) vacPct = 6.6;
   const expPct       = parseFloat(document.getElementById('roi-expenses')?.value) || 40;
   const hold         = parseInt(document.getElementById('roi-hold')?.value) || 5;
   const rentOverride = parseFloat(document.getElementById('roi-rent-override')?.value) || 0;
@@ -4470,10 +4477,12 @@ async function runROIAnalysis() {
   let d = null;
   try {
     d = await callMarketScore(zip, beds, 1);
-    // Pre-fill vacancy from Census if user hasn't touched it
+    // Pre-fill vacancy from Census if the user hasn't typed their own, and use that same
+    // figure in this run (it used to change only the box, so a second click gave new numbers).
     const vacInput = document.getElementById('roi-vacancy');
-    if (d.census?.vacancyRate != null && vacInput && parseFloat(vacInput.value) === 6.6) {
+    if (d.census?.vacancyRate != null && vacInput && vacInput.dataset.userSet !== '1') {
       vacInput.value = d.census.vacancyRate.toFixed(1);
+      vacPct = parseFloat(vacInput.value);
     }
   } catch(err) {
     el.innerHTML = `<div class="results-placeholder"><div class="icon">⚠️</div><p>Could not load market data: ${escapeHTML(String(err.message))}</p></div>`;
@@ -7253,6 +7262,7 @@ let currentLang = 'en';
 // ── Translation cache ─────────────────────────────────────────────────────────
 const translationCache = {};
 let translationInProgress = false;
+let translationWarned = false;
 
 // ── Static strings that always use hardcoded translations ─────────────────────
 function applyHardcodedTranslations(lang) {
@@ -7324,17 +7334,22 @@ function collectPageStrings() {
 
   // Collect text from all elements with data-i18n attribute or key elements
   const targets = active.querySelectorAll(
-    'h2:not(#welcome-msg), h3, h4, label.results-placeholder p, ' +
-    '.tool-form p.dashboard-welcome p.upgrade-banner p.upgrade-banner h3, ' +
-    '.plan-col h4.plan-col li.btn-analyze.locked-page p, ' +
-    '.stat-box .sk.tool-card h3.tool-card p.tool-card-meta .tool-lock-msg, ' +
-    '.chat-header-info p.form-field label.results-placeholder p'
+    'h2:not(#welcome-msg), h3, h4, label, .results-placeholder p, ' +
+    '.tool-form p, .dashboard-welcome p, .stat-box .sk, ' +
+    '.tool-card h3, .tool-card p, .tool-card-meta, .form-field label, .btn-analyze'
   );
 
+
   targets.forEach((el, i) => {
-    const text = el.textContent.trim();
+    // Elements with child elements (a label with a "?" tooltip, a button with an icon) only
+    // get their own first text node translated, so the children are left intact.
+    const node = el.children.length
+      ? [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim().length > 1)
+      : null;
+    if (el.children.length && !node) return;
+    const text = (node ? node.textContent : el.textContent).trim();
     if (text && text.length > 1 && text.length < 300) {
-      strings[`el_${i}`] = { text, el };
+      strings[`el_${i}`] = { text, el, node };
     }
   });
 
@@ -7364,33 +7379,29 @@ async function translatePageContent(lang) {
   const langName = LANG_NAMES[lang] || lang;
 
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    // Translation runs server-side (edge function translate-ui); the browser never holds an API key.
+    const token = await _getAccessToken();
+    if (!token) throw new Error('not signed in');
+    const resp = await fetch(`${EDGE_BASE}/translate-ui`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 2000,
-        messages: [{
-          role: 'user',
-          content: `Translate the following UI strings from English to ${langName}. These are labels and descriptions for a real estate platform for immigrant buyers in the US. Return ONLY a JSON object where keys are the numbers (0, 1, 2...) and values are the translated strings. Preserve any formatting. Do not translate proper nouns like "Lanvivo", "ITIN", "DSCR", "H-1B", "FHA", "BRRR", dollar amounts, or percentages.
-
-Strings to translate:
-${textList}
-
-Return only valid JSON, no explanation, no markdown.`
-        }]
-      })
+      headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lang, strings: entries.map(([k, v]) => v.text) }),
     });
-    const data = await resp.json();
-    const raw = data.content?.[0]?.text || '{}';
-    const cleaned = raw.replace(/^\`\`\`json|^\`\`\`|\`\`\`$/gm, '').trim();
-    const translated = JSON.parse(cleaned);
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !Array.isArray(data.translations)) {
+      if (!translationWarned) {
+        translationWarned = true;
+        showToast('Only the menu could be translated right now. Page text stays in English.', 'default', 5000);
+      }
+      throw new Error(data.error || `translate-ui ${resp.status}`);
+    }
+    const translated = data.translations;
 
     // Map back to elements and apply
     const result = {};
     entries.forEach(([k, v], i) => {
       if (translated[i] || translated[String(i)]) {
-        result[k] = { el: v.el, text: translated[i] || translated[String(i)] };
+        result[k] = { el: v.el, node: v.node, text: translated[i] || translated[String(i)] };
       }
     });
 
@@ -7404,9 +7415,15 @@ Return only valid JSON, no explanation, no markdown.`
   }
 }
 
+const _enTextNodes = new Map();   // text node -> original English text
 function applyTranslations(result) {
-  Object.values(result).forEach(({ el, text }) => {
+  Object.values(result).forEach(({ el, node, text }) => {
     if (!el || !text) return;
+    if (node) {
+      if (!_enTextNodes.has(node)) _enTextNodes.set(node, node.textContent);
+      node.textContent = ' ' + text + ' ';
+      return;
+    }
     // Preserve original English text before first translation so we can restore it
     if (!el.dataset.enText) el.dataset.enText = el.textContent;
     el.textContent = text;
@@ -7417,6 +7434,7 @@ function restoreEnglish() {
   document.querySelectorAll('[data-en-text]').forEach(el => {
     if (el.dataset.enText) el.textContent = el.dataset.enText;
   });
+  _enTextNodes.forEach((txt, node) => { node.textContent = txt; });
 }
 
 function showTranslationIndicator(show) {
@@ -7473,7 +7491,7 @@ async function callMarketScore(zip, beds, baths) {
   if (!BACKEND_ENABLED) throw new Error('Supabase not configured');
   const token = await _getAccessToken();
   if (!token) throw new Error('Not signed in — please log in and try again');
-  const res = await fetch(`${EDGE_BASE}/market-score`, {
+  const res = await fetch(`${EDGE_BASE}/${MARKET_SCORE_FN}`, {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ zip, beds: parseInt(beds), baths: parseInt(baths) }),
@@ -8498,6 +8516,7 @@ function openPaReport() {
   reportCompareIds = [];
   reportPreviousPage = 'propanalysis';
   navigateTo('report', null);
+  renderReportPage();
 }
 
 // Kept for backwards compatibility with any existing button wiring.
