@@ -86,11 +86,8 @@ for pill in pills:
 f_sn = get_font(34, bold=True)
 f_sl = get_font(11)
 
-stats = [
-    ('45M+', 'IMMIGRANTS IN THE US'),
-    ('8M+', 'WORK VISA HOLDERS'),
-    ('$15B+', 'FOREIGN PURCHASES / YR'),  # dollar sign safe inside Python string
-]
+# Market stats removed Dec 2026: the figures had no cited source.
+stats = []
 
 sy = H // 2 - 90
 for i, (num, label) in enumerate(stats):
@@ -109,6 +106,6 @@ dw = int(draw.textlength('lanvivo.com', font=f_dom))
 draw.text((STATS_RIGHT - dw, H - 52), 'lanvivo.com', font=f_dom, fill=DIM)
 
 # ── Save ──────────────────────────────────────────────────────────────────
-out = '/sessions/zen-dreamy-gauss/mnt/outputs/og-image.png'
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'og-image.png')
 img.save(out, 'PNG', optimize=True)
 print('Saved:', out, '|', os.path.getsize(out), 'bytes')

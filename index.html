@@ -58,7 +58,7 @@
         "priceCurrency": "USD",
         "description": "Free during beta"
       },
-      "description": "US real estate portal for H-1B, F-1/OPT, ITIN, and foreign-national buyers. Includes visa-aware mortgage eligibility engine, property cash flow analyzer, shareable PDF reports, and AI-powered real estate guidance.",
+      "description": "US real estate portal for H-1B, F-1/OPT, ITIN, and foreign-national buyers. Includes visa-aware mortgage eligibility engine, property cash flow analyzer, shareable PDF reports, and a buying roadmap with a shortlist of vetted professionals.",
       "featureList": [
         "Zip code market research — 8-dimension investor scorecard",
         "Zip code ROI explorer — yield, cap rate, cash-on-cash, DSCR",
@@ -67,9 +67,9 @@
         "After-tax return calculator with depreciation",
         "Shareable PDF property reports",
         "Side-by-side property comparison",
-        "Lanvivo GPT AI real estate guide (coming soon)",
-        "Immigrant-specialist agent marketplace (coming soon)",
-        "ITIN and foreign national lender directory (coming soon)"
+        "Buying roadmap: loan types, documents and next steps for your status",
+        "Free shortlist of lenders, agents and CPAs with visa and ITIN experience",
+        "Lanvivo GPT AI real estate guide (coming soon)"
       ],
       "audience": {
         "@type": "Audience",
@@ -380,14 +380,6 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <p class="hero-note">Free during beta. Account required so your analyses save and sync across devices.</p>
 </section>
 
-<!-- MARKET CONTEXT: establishes scale without investor-deck language -->
-<section class="stats-strip">
-  <div class="stats-grid">
-    <div class="stat-tile reveal"><div class="big">45M+</div><div class="lbl">Immigrants in the US</div><div class="sub">Lanvivo's audience: anyone whose path to homeownership goes through a visa, ITIN, or border crossing</div></div>
-    <div class="stat-tile reveal" style="transition-delay:.1s"><div class="big">8M+</div><div class="lbl">Work visa holders</div><div class="sub">H-1B, L-1, O-1, TN, F-1/OPT. Earners who can buy but get told no by conventional lenders</div></div>
-    <div class="stat-tile reveal" style="transition-delay:.2s"><div class="big">$15B+</div><div class="lbl">Foreign-national purchases per year</div><div class="sub">Real estate that already changes hands across borders, without a platform built for it</div></div>
-  </div>
-</section>
 
 <!-- FEATURES -->
 <section class="features" id="features">
@@ -409,7 +401,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
       <div class="feat dk reveal" style="transition-delay:.12s">
         <div class="feat-eye">Mortgage</div>
         <div class="feat-name">Visa-Aware Mortgage Engine</div>
-        <div class="feat-desc">Enter your visa type, income, credit score, and down payment. The engine tells you which loan products (DSCR, ITIN, conventional, FHA) actually work for your situation, with plain-English next steps.</div>
+        <div class="feat-desc">Enter your visa type, income, credit score, and down payment. The engine shows which loan products (DSCR, ITIN, conventional, FHA) are worth asking lenders about for your situation, with plain-English next steps. A lender makes the final call.</div>
       </div>
       <div class="feat reveal" style="transition-delay:.18s">
         <div class="feat-eye">Analysis</div>
@@ -424,7 +416,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
       <div class="feat dk reveal" style="transition-delay:.3s">
         <div class="feat-eye">Tax</div>
         <div class="feat-name">Rental Tax Withholding</div>
-        <div class="feat-desc">If you are not a US citizen or green card holder, the IRS taxes your rental income at a flat 30% of <em>gross</em> rent by default, with no deduction for mortgage, taxes, insurance or repairs. A one-time election changes that to tax on actual profit. Enter your numbers to see what it is worth on your property, plus exactly which forms make it happen.</div>
+        <div class="feat-desc">If you are a nonresident for US tax purposes (common for owners who live outside the US), the IRS taxes your rental income at a flat 30% of <em>gross</em> rent by default, with no deduction for mortgage, taxes, insurance or repairs. A one-time election changes that to tax on actual profit. Most H-1B holders who live in the US are taxed as residents instead, so check your status with a CPA. Enter your numbers to see what it is worth on your property, plus exactly which forms make it happen.</div>
       </div>
       <div class="feat dk reveal" style="transition-delay:.36s;border-top:3px solid rgba(200,148,42,0.25);position:relative;overflow:hidden">
         <div style="position:absolute;top:14px;right:16px;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(200,148,42,0.1);border:1px solid rgba(200,148,42,0.25);padding:3px 9px;border-radius:2px">Coming soon</div>
@@ -432,9 +424,9 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
         <div class="feat-name">What's next</div>
         <div class="feat-desc" style="margin-bottom:14px">Up next on the build list.</div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--slate)"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><span><strong style="color:var(--cream);font-weight:500">Lanvivo GPT:</strong> conversational AI for immigrant real estate questions, in 6 languages</span></div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--slate)"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><span><strong style="color:var(--cream);font-weight:500">Vetted agent marketplace:</strong> agents screened for visa-holder and ITIN buyer experience</span></div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--slate)"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><span><strong style="color:var(--cream);font-weight:500">Lender directory:</strong> DSCR, ITIN, and foreign-national lenders with real rate data</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--slate)"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><span><strong style="color:var(--cream);font-weight:500">Lanvivo GPT:</strong> conversational AI for immigrant real estate questions</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--slate)"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><span><strong style="color:var(--cream);font-weight:500">Portfolio tracker:</strong> track the properties you own and test BRRR deals</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--slate)"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><span><strong style="color:var(--cream);font-weight:500">Multi-zip comparison:</strong> compare several markets side by side</span></div>
         </div>
       </div>
     </div>
@@ -462,7 +454,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <div style="max-width:1100px;margin:0 auto">
     <div class="section-eyebrow reveal" style="color:var(--gold)">See it in action</div>
     <h2 class="section-title reveal" style="color:var(--ink)">What you get when you<br><em style="color:var(--deep)">run a zip code.</em></h2>
-    <p class="section-body reveal">This is a real output from Zipcode ROI. Enter any US zip code, a purchase price, and your down payment. The portal pulls HUD rent data and Census signals in seconds.</p>
+    <p class="section-body reveal">This is a sample of what Zipcode ROI shows. Enter any US zip code, a purchase price, and your down payment. The portal pulls HUD rent data and Census signals in seconds.</p>
 
     <div class="preview-grid reveal" style="display:grid;grid-template-columns:1fr 1.55fr;gap:40px;align-items:start;max-width:1100px;transition-delay:.1s">
 
@@ -574,18 +566,18 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
     <div class="survey-cta-content reveal">
       <div class="section-eyebrow">Help shape Lanvivo</div>
       <h2 class="section-title light">Tell us what you actually<br><em>need from a platform like this.</em></h2>
-      <p class="section-body light">We're building Lanvivo with the immigrant buyer community, not just for it. Take our 2-minute survey to share your story, your obstacles, and what would genuinely help. Your answers directly inform what we build next.</p>
+      <p class="section-body light">We're building Lanvivo with the immigrant buyer community, not just for it. Take our 5-minute survey to share your story, your obstacles, and what would genuinely help. Your answers directly inform what we build next.</p>
       <div class="survey-cta-meta">
-        <div class="survey-cta-stat"><span class="num">2 min</span><span class="lbl">Quick read</span></div>
-        <div class="survey-cta-stat"><span class="num">9</span><span class="lbl">Questions</span></div>
+        <div class="survey-cta-stat"><span class="num">5 min</span><span class="lbl">To complete</span></div>
+        <div class="survey-cta-stat"><span class="num">13</span><span class="lbl">Questions</span></div>
         <div class="survey-cta-stat"><span class="num">Anonymous</span><span class="lbl">If you prefer</span></div>
       </div>
       <a href="survey.html" class="btn-gold">Take the survey →</a>
     </div>
     <div class="survey-cta-visual reveal" style="transition-delay:.15s">
       <div class="survey-q-preview">
-        <div class="survey-q-eyebrow">Question 4 of 9</div>
-        <div class="survey-q-title">What's been the biggest obstacle?</div>
+        <div class="survey-q-eyebrow">Question 4 of 13</div>
+        <div class="survey-q-title">What obstacles have you faced?</div>
         <div class="survey-q-choices">
           <div class="survey-q-choice"><span class="k">A</span>Not knowing if I qualify for a mortgage on my visa</div>
           <div class="survey-q-choice selected"><span class="k">B</span>No US credit history or SSN</div>
@@ -626,7 +618,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
           <span class="step-status step-status-live">Live</span>
         </div>
         <div class="step-title">Check loans &amp; analyze deals</div>
-        <div class="step-desc">The Mortgage Engine shows which DSCR, ITIN, and conventional products fit your visa and income. The Cash Flow Analyzer runs the full numbers on any specific property.</div>
+        <div class="step-desc">The Mortgage Engine shows which DSCR, ITIN, and conventional products are worth exploring for your visa and income. The Cash Flow Analyzer runs the full numbers on any specific property.</div>
       </div>
       <div class="step reveal" style="transition-delay:.18s">
         <div class="step-head">
@@ -639,11 +631,9 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
     </div>
     <!-- Roadmap note: honest about what isn't done yet -->
     <div class="journey-roadmap reveal" style="transition-delay:.24s">
-      <div class="journey-roadmap-label">Roadmap · rolling out through 2026</div>
+      <div class="journey-roadmap-label">On the roadmap</div>
       <div class="journey-roadmap-items">
         <span class="roadmap-pill">Lanvivo GPT: AI real estate guide</span>
-        <span class="roadmap-pill">Vetted agent marketplace</span>
-        <span class="roadmap-pill">Vetted lender directory</span>
         <span class="roadmap-pill">Portfolio tracker &amp; BRRR tools</span>
         <span class="roadmap-pill">Multi-zip comparison</span>
       </div>
@@ -657,7 +647,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
     <div class="pros-content reveal">
       <div class="section-eyebrow">For agents and lenders</div>
       <h2 class="section-title">Building the network<br><em>that didn't exist yet.</em></h2>
-      <p class="section-body">As Lanvivo users analyze deals and ask for help, we connect them to professionals who actually understand visa-based buyers: DSCR lenders, ITIN-experienced loan officers, agents who speak the right language, CPAs who file ITIN returns. If that's you, we'd like to talk.</p>
+      <p class="section-body">We're building a network of professionals who understand visa-based buyers: DSCR lenders, ITIN-experienced loan officers, agents who speak the right language, CPAs who file ITIN returns. Buyers who ask Lanvivo for a shortlist will see listed partners. Partners pay a flat fee to be listed, never a fee per referral. If that's you, we'd like to talk.</p>
       <div class="pros-roles">
         <button type="button" class="pros-role" onclick="openPartnerForm('lender')">
           <span class="pros-role-tag">Lender</span>
@@ -685,7 +675,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <div class="waitlist-inner">
     <div class="section-eyebrow reveal" style="text-align:center;margin-bottom:14px">Stay in the loop</div>
     <h2 class="w-title reveal">Land that lives<br><em>for you.</em></h2>
-    <p class="w-sub reveal">The portal is free and open now. Zipcode Rater, Zipcode ROI, Mortgage Engine, Cash Flow Analyzer, and the Rental Tax Withholding calculator are all live. We're still building the vetted agent network, lender directory, and Lanvivo GPT. Join the waitlist and we'll let you know as each piece ships.</p>
+    <p class="w-sub reveal">The portal is free and open now. Zipcode Rater, Zipcode ROI, Mortgage Engine, Cash Flow Analyzer, and the Rental Tax Withholding calculator are all live. We're still building Lanvivo GPT and growing our network of lenders, agents and CPAs. Join the waitlist and we'll let you know as each piece ships.</p>
     <form class="w-form reveal" onsubmit="handleForm(event,this)">
       <input type="email" name="email" placeholder="Your email address" required>
       <input type="hidden" name="source" value="waitlist">
@@ -976,7 +966,7 @@ const PARTNER_ROLES = {
   },
   agent: {
     title: 'Apply as an agent partner',
-    sub: 'We refer Lanvivo users to agents who actually understand their situation. We respond personally within 1 to 2 business days.',
+    sub: 'We list agents who understand visa-based buyers, so Lanvivo users can find them. We respond personally within 1 to 2 business days.',
     fields: [
       { name: 'name', label: 'Your name', type: 'text', required: true, half: true },
       { name: 'email', label: 'Email', type: 'email', required: true, half: true },
@@ -994,7 +984,7 @@ const PARTNER_ROLES = {
   },
   cpa: {
     title: 'Apply as a CPA partner',
-    sub: 'We refer Lanvivo users to CPAs who handle rental property, ITIN filings, and cross-border tax. We respond personally within 1 to 2 business days.',
+    sub: 'We list CPAs who handle rental property, ITIN filings, and cross-border tax, so Lanvivo users can find them. We respond personally within 1 to 2 business days.',
     fields: [
       { name: 'name', label: 'Your name', type: 'text', required: true, half: true },
       { name: 'email', label: 'Email', type: 'email', required: true, half: true },
