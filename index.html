@@ -151,13 +151,18 @@ nav {
 .nav-drawer-cta { color: var(--gold) !important; font-weight: 500 !important; }
 
 /* HERO */
-.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 5vw 80px; position: relative; overflow: hidden; }
+.hero { padding: 128px 5vw 72px; position: relative; overflow: hidden; }
+.hero-grid { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero-card { opacity: 0; animation: fadeUp .8s .7s forwards; }
+.hero-card-label { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gl); margin-bottom: 10px; }
+.hero-card-inner { box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+.hero-card-note { font-size: 12px; color: var(--slate); margin-top: 12px; line-height: 1.5; }
 .top-rule { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
 .hero-bg { position: absolute; border-radius: 50%; pointer-events: none; }
 .hero-bg.c1 { width: 700px; height: 700px; background: var(--deep); opacity: .5; top: -200px; right: -200px; }
 .hero-bg.c2 { width: 300px; height: 300px; background: var(--gold); opacity: .04; bottom: -60px; left: -60px; }
 .hero-badge { display: inline-flex; background: var(--deep); border-radius: 3px; padding: 5px 14px; margin-bottom: 28px; font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); width: fit-content; opacity: 0; animation: fadeUp .6s .1s forwards; }
-.hero-h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.8rem, 5.5vw, 5rem); line-height: 1.06; color: var(--white); max-width: 760px; opacity: 0; animation: fadeUp .7s .25s forwards; }
+.hero-h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: 1.06; color: var(--white); max-width: 760px; opacity: 0; animation: fadeUp .7s .25s forwards; }
 .hero-h1 em { font-style: italic; color: var(--gl); }
 .hero-sub { font-size: clamp(14px, 1.4vw, 16px); font-weight: 300; line-height: 1.78; color: var(--slate); max-width: 540px; margin-top: 22px; opacity: 0; animation: fadeUp .7s .4s forwards; }
 
@@ -168,7 +173,7 @@ nav {
 .hero-cta-secondary { font-size: 13px; color: var(--slate); border-bottom: 1px solid rgba(155,168,200,0.3); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .hero-cta-secondary:hover { color: var(--gl); border-bottom-color: var(--gold); }
 
-.hero-note { font-size: 11px; color: var(--muted); margin-top: 14px; opacity: 0; animation: fadeUp .7s .65s forwards; }
+.hero-note { font-size: 12.5px; color: var(--slate); margin-top: 14px; opacity: 0; animation: fadeUp .7s .65s forwards; }
 
 /* MARKET STATS */
 .stats-strip { background: var(--card); border-top: 1px solid rgba(26,42,94,.7); border-bottom: 1px solid rgba(26,42,94,.7); padding: 56px 5vw; }
@@ -177,10 +182,18 @@ nav {
 .stat-tile::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 44px; background: var(--gold); }
 .stat-tile .big { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; color: var(--gl); line-height: 1; }
 .stat-tile .lbl { font-size: 13px; font-weight: 500; color: var(--cream); margin-top: 6px; }
-.stat-tile .sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
-.stats-source { max-width: 1100px; margin: 18px auto 0; font-size: 10.5px; color: var(--muted); line-height: 1.6; }
+.stat-tile .sub { font-size: 13px; color: var(--slate); margin-top: 5px; line-height: 1.55; }
+.stats-source { max-width: 1100px; margin: 18px auto 0; font-size: 12px; color: var(--slate); line-height: 1.6; }
 .stats-source a { color: var(--slate); border-bottom: 1px solid rgba(155,168,200,0.3); }
 .stats-source a:hover { color: var(--gl); }
+
+/* START HERE BAND */
+.start-band { padding: 72px 5vw; background: var(--mid); border-bottom: 1px solid rgba(26,42,94,.7); }
+.start-band-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 36px 40px; background: var(--card); border-left: 3px solid var(--gold); }
+.start-band-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 300; color: var(--white); line-height: 1.15; margin-bottom: 12px; }
+.start-band-title em { font-style: italic; color: var(--gl); }
+.start-band-body { font-size: 14.5px; color: var(--slate); line-height: 1.7; max-width: 640px; }
+.start-band-btn { flex-shrink: 0; font-size: 14px; padding: 14px 28px; }
 
 /* FEATURES */
 .features { padding: 96px 5vw; background: var(--off); }
@@ -317,6 +330,8 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   .hero-cta-row { flex-direction: column; align-items: flex-start; gap: 14px; }
   .journey-roadmap { flex-direction: column; align-items: flex-start; gap: 12px; }
   .preview-grid { grid-template-columns: 1fr !important; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .start-band-inner { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
 }
 @media (max-width: 580px) { .w-form { flex-direction: column; } .survey-cta-meta { flex-wrap: wrap; gap: 18px; } }
 </style>
@@ -341,7 +356,6 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <div class="nav-links">
     <a href="start.html">Start here</a>
     <a href="#features">Features</a>
-    <a href="#journey">How it works</a>
     <a href="#professionals">Agents &amp; lenders</a>
     <a href="faq.html">FAQ</a>
   </div>
@@ -359,7 +373,6 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
 <div class="nav-drawer" id="nav-drawer">
   <a href="start.html">Start here</a>
   <a href="#features" onclick="closeMobileNav()">Features</a>
-  <a href="#journey" onclick="closeMobileNav()">How it works</a>
   <a href="#professionals" onclick="closeMobileNav()">Agents &amp; lenders</a>
   <a href="faq.html">FAQ</a>
   <a href="portal.html?tab=signin">Sign in</a>
@@ -371,14 +384,80 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <div class="top-rule"></div>
   <div class="hero-bg c1"></div>
   <div class="hero-bg c2"></div>
-  <div class="hero-badge">For H-1B, F-1/OPT, ITIN, and foreign-national buyers</div>
-  <h1 class="hero-h1">US real estate.<br><em>Built for the one</em><br>who crossed borders.</h1>
-  <p class="hero-sub">Score rental markets by zip code. Estimate returns before you search. See which loans are worth asking lenders about on your visa, and run full cash flow analysis on any deal. Shareable PDF reports included. Free during beta.</p>
-  <div class="hero-cta-row">
-    <a href="portal.html?tab=signup" class="hero-cta-primary">Analyze your first property →</a>
-    <a href="start.html" class="hero-cta-secondary">New to buying in the US? Get your roadmap</a>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">For H-1B, F-1/OPT, ITIN, and foreign-national buyers</div>
+      <h1 class="hero-h1">US real estate.<br><em>Built for the one</em><br>who crossed borders.</h1>
+      <p class="hero-sub">Score rental markets by zip code. Estimate returns before you search. See which loans are worth asking lenders about on your visa, and run full cash flow analysis on any deal. Shareable PDF reports included. Free during beta.</p>
+      <div class="hero-cta-row">
+        <a href="portal.html?tab=signup" class="hero-cta-primary">Analyze your first property →</a>
+        <a href="start.html" class="hero-cta-secondary">New to buying in the US? Get your roadmap</a>
+      </div>
+      <p class="hero-note">Free during beta. Account required so your analyses save and sync across devices.</p>
+    </div>
+    <div class="hero-card" aria-label="Sample Zipcode ROI result">
+      <div class="hero-card-label">Sample result · Zipcode ROI · 77494, $320,000, 20% down</div>
+      <div class="hero-card-inner" style="background:#fff;border:1px solid #E8E0CC;border-radius:4px;overflow:hidden;font-family:'DM Sans',sans-serif;font-size:13px;color:#1A1C2A">
+
+              <!-- Verdict banner -->
+              <div style="padding:18px 22px 16px;border-bottom:1px solid #E8E0CC">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">
+                  <div style="display:inline-flex;align-items:center;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#fff;border-radius:3px;padding:4px 10px;background:#8A5E0A">⚡ Moderate signal</div>
+                  <div style="text-align:right"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:700;color:#8A5E0A;line-height:1">B</div><div style="font-size:10px;color:#9B9CAD">67 / 100</div></div>
+                </div>
+                <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;line-height:1.25;margin-bottom:5px">Strong market, thin cash flow at today's rates</div>
+                <div style="font-size:11.5px;color:#6B6C7E;line-height:1.5">6.5% gross yield clears the 5% floor. Texas landlord laws, job growth, and population inflow support a long hold. Cash flow is thin at 7% financing.</div>
+                <div style="font-size:11px;color:#9B9CAD;margin-top:6px">Texas · 77494 · $320,000 · 20% down · Rent: <strong style="color:#1A1C2A">$1,733/mo</strong> <span style="opacity:0.6">(HUD FMR)</span></div>
+              </div>
+
+              <!-- 3-col metric bars -->
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #E8E0CC">
+                <div style="padding:14px 16px;border-right:1px solid #E8E0CC">
+                  <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:5px">Gross yield</div>
+                  <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;color:#8A5E0A;line-height:1;margin-bottom:6px">6.5%</div>
+                  <div style="height:4px;background:#E8E0CC;border-radius:2px"><div style="width:65%;height:4px;background:#8A5E0A;border-radius:2px"></div></div>
+                  <div style="font-size:9px;color:#9B9CAD;margin-top:4px">target 7%</div>
+                </div>
+                <div style="padding:14px 16px;border-right:1px solid #E8E0CC">
+                  <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:5px">Cap rate</div>
+                  <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;color:#8A5E0A;line-height:1;margin-bottom:6px">4.9%</div>
+                  <div style="height:4px;background:#E8E0CC;border-radius:2px"><div style="width:49%;height:4px;background:#8A5E0A;border-radius:2px"></div></div>
+                  <div style="font-size:9px;color:#9B9CAD;margin-top:4px">target 5%</div>
+                </div>
+                <div style="padding:14px 16px">
+                  <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:5px">Cash-on-cash</div>
+                  <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;color:#C62828;line-height:1;margin-bottom:6px">2.3%</div>
+                  <div style="height:4px;background:#E8E0CC;border-radius:2px"><div style="width:23%;height:4px;background:#C62828;border-radius:2px"></div></div>
+                  <div style="font-size:9px;color:#9B9CAD;margin-top:4px">target 6%</div>
+                </div>
+              </div>
+
+              <!-- Cash flow + DSCR row -->
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 22px;border-bottom:1px solid #E8E0CC;background:rgba(46,125,82,0.03)">
+                <div>
+                  <div style="font-size:11px;color:#6B6C7E">Monthly cash flow</div>
+                  <div style="font-size:10px;color:#9B9CAD;margin-top:1px">after $1,712/mo mortgage</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;color:#8A5E0A">+$156</span>
+                  <span style="font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:#8A5E0A;color:#fff">1.06x DSCR</span>
+                </div>
+              </div>
+
+              <!-- Market dims strip -->
+              <div style="padding:12px 22px;border-bottom:1px solid #E8E0CC">
+                <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:8px">Market quality</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Vacancy</span><span style="font-weight:600;font-size:10px;color:#2E7D52">low</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Crime</span><span style="font-weight:600;font-size:10px;color:#8A5E0A">moderate</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Jobs</span><span style="font-weight:600;font-size:10px;color:#2E7D52">strong</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Landlord laws</span><span style="font-weight:600;font-size:10px;color:#2E7D52">strong</span></div>
+                </div>
+              </div>
+            </div>
+      <p class="hero-card-note">A sample of what Zipcode ROI shows, using HUD Fair Market Rents and Census data. Illustrative, not financial advice.</p>
+    </div>
   </div>
-  <p class="hero-note">Free during beta. Account required so your analyses save and sync across devices.</p>
 </section>
 
 
@@ -390,6 +469,18 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
     <div class="stat-tile reveal" style="transition-delay:.2s"><div class="big">56%</div><div class="lbl">Of those buyers already lived here</div><div class="sub">Recent immigrants and visa holders living in the US, the buyers Lanvivo is built for</div></div>
   </div>
   <p class="stats-source">Sources: <a href="https://www.census.gov/library/stories/2026/07/foreign-born-population-250-year-history.html" target="_blank" rel="noopener">U.S. Census Bureau, American Community Survey, 2024</a>; <a href="https://www.nar.realtor/newsroom/foreign-buyers-purchased-45-3-billion-worth-of-us-homes-from-april-25-to-march-26" target="_blank" rel="noopener">National Association of Realtors, 2026 International Transactions in U.S. Residential Real Estate</a>.</p>
+</section>
+
+<!-- START HERE: the guided roadmap, for buyers who don't know where to begin -->
+<section class="start-band">
+  <div class="start-band-inner reveal">
+    <div>
+      <div class="section-eyebrow">New to buying in the US?</div>
+      <h2 class="start-band-title">Answer 6 questions. <em>Get your roadmap.</em></h2>
+      <p class="start-band-body">Tell us your visa status, timeline, down payment and state. You'll see the loan types worth asking about, the documents to start gathering, and which tools to open first. Then ask for a free shortlist of lenders, agents or CPAs who have worked with buyers like you.</p>
+    </div>
+    <a href="start.html" class="btn-gold start-band-btn">Get my roadmap →</a>
+  </div>
 </section>
 
 <!-- FEATURES -->
@@ -438,162 +529,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
       </div>
       <a href="portal.html?tab=signup" class="btn-gold">Try it free →</a>
     </div>
-  </div>
-</section>
-
-<!-- PRODUCT PREVIEW -->
-<section style="padding:96px 5vw;background:#F7F4EE;overflow:hidden">
-  <div style="max-width:1100px;margin:0 auto">
-    <div class="section-eyebrow reveal" style="color:var(--gold)">See it in action</div>
-    <h2 class="section-title reveal" style="color:var(--ink)">What you get when you<br><em style="color:var(--deep)">run a zip code.</em></h2>
-    <p class="section-body reveal">This is a sample of what Zipcode ROI shows. Enter any US zip code, a purchase price, and your down payment. The portal pulls HUD rent data and Census signals in seconds.</p>
-
-    <div class="preview-grid reveal" style="display:grid;grid-template-columns:1fr 1.55fr;gap:40px;align-items:start;max-width:1100px;transition-delay:.1s">
-
-      <!-- Left: input form mockup -->
-      <div style="background:#fff;border:1px solid #E8E0CC;border-radius:4px;padding:28px 24px;font-family:'DM Sans',sans-serif">
-        <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#8A5E0A;margin-bottom:18px">Zipcode ROI</div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div>
-            <div style="font-size:11px;color:#6B6C7E;margin-bottom:5px">Zip code</div>
-            <div style="background:#F7F4EE;border:1px solid #E8E0CC;border-radius:3px;padding:10px 14px;font-size:14px;color:#1A1C2A;font-weight:500">77494</div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <div>
-              <div style="font-size:11px;color:#6B6C7E;margin-bottom:5px">Purchase price</div>
-              <div style="background:#F7F4EE;border:1px solid #E8E0CC;border-radius:3px;padding:10px 14px;font-size:13px;color:#1A1C2A">$320,000</div>
-            </div>
-            <div>
-              <div style="font-size:11px;color:#6B6C7E;margin-bottom:5px">Down payment</div>
-              <div style="background:#F7F4EE;border:1px solid #E8E0CC;border-radius:3px;padding:10px 14px;font-size:13px;color:#1A1C2A">20%</div>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <div>
-              <div style="font-size:11px;color:#6B6C7E;margin-bottom:5px">Mortgage rate</div>
-              <div style="background:#F7F4EE;border:1px solid #E8E0CC;border-radius:3px;padding:10px 14px;font-size:13px;color:#1A1C2A">7.0%</div>
-            </div>
-            <div>
-              <div style="font-size:11px;color:#6B6C7E;margin-bottom:5px">Bedrooms</div>
-              <div style="background:#F7F4EE;border:1px solid #E8E0CC;border-radius:3px;padding:10px 14px;font-size:13px;color:#1A1C2A">2 BR</div>
-            </div>
-          </div>
-          <div style="background:#2C2B2B;border-radius:3px;padding:12px 16px;font-size:13px;color:#F7F4EE;font-weight:500;text-align:center;margin-top:4px">Estimate returns →</div>
-        </div>
-      </div>
-
-      <!-- Right: results mockup -->
-      <div style="background:#fff;border:1px solid #E8E0CC;border-radius:4px;overflow:hidden;font-family:'DM Sans',sans-serif;font-size:13px;color:#1A1C2A">
-
-        <!-- Verdict banner -->
-        <div style="padding:18px 22px 16px;border-bottom:1px solid #E8E0CC">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">
-            <div style="display:inline-flex;align-items:center;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#fff;border-radius:3px;padding:4px 10px;background:#8A5E0A">⚡ Moderate signal</div>
-            <div style="text-align:right"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:700;color:#8A5E0A;line-height:1">B</div><div style="font-size:10px;color:#9B9CAD">67 / 100</div></div>
-          </div>
-          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;line-height:1.25;margin-bottom:5px">Strong market, thin cash flow at today's rates</div>
-          <div style="font-size:11.5px;color:#6B6C7E;line-height:1.5">6.5% gross yield clears the 5% floor. Texas landlord laws, job growth, and population inflow support a long hold. Cash flow is thin at 7% financing.</div>
-          <div style="font-size:11px;color:#9B9CAD;margin-top:6px">Texas · 77494 · $320,000 · 20% down · Rent: <strong style="color:#1A1C2A">$1,733/mo</strong> <span style="opacity:0.6">(HUD FMR)</span></div>
-        </div>
-
-        <!-- 3-col metric bars -->
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #E8E0CC">
-          <div style="padding:14px 16px;border-right:1px solid #E8E0CC">
-            <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:5px">Gross yield</div>
-            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;color:#8A5E0A;line-height:1;margin-bottom:6px">6.5%</div>
-            <div style="height:4px;background:#E8E0CC;border-radius:2px"><div style="width:65%;height:4px;background:#8A5E0A;border-radius:2px"></div></div>
-            <div style="font-size:9px;color:#9B9CAD;margin-top:4px">target 7%</div>
-          </div>
-          <div style="padding:14px 16px;border-right:1px solid #E8E0CC">
-            <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:5px">Cap rate</div>
-            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;color:#8A5E0A;line-height:1;margin-bottom:6px">4.9%</div>
-            <div style="height:4px;background:#E8E0CC;border-radius:2px"><div style="width:49%;height:4px;background:#8A5E0A;border-radius:2px"></div></div>
-            <div style="font-size:9px;color:#9B9CAD;margin-top:4px">target 5%</div>
-          </div>
-          <div style="padding:14px 16px">
-            <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:5px">Cash-on-cash</div>
-            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;color:#C62828;line-height:1;margin-bottom:6px">2.3%</div>
-            <div style="height:4px;background:#E8E0CC;border-radius:2px"><div style="width:23%;height:4px;background:#C62828;border-radius:2px"></div></div>
-            <div style="font-size:9px;color:#9B9CAD;margin-top:4px">target 6%</div>
-          </div>
-        </div>
-
-        <!-- Cash flow + DSCR row -->
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 22px;border-bottom:1px solid #E8E0CC;background:rgba(46,125,82,0.03)">
-          <div>
-            <div style="font-size:11px;color:#6B6C7E">Monthly cash flow</div>
-            <div style="font-size:10px;color:#9B9CAD;margin-top:1px">after $1,712/mo mortgage</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;color:#8A5E0A">+$156</span>
-            <span style="font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:#8A5E0A;color:#fff">1.06x DSCR</span>
-          </div>
-        </div>
-
-        <!-- Market dims strip -->
-        <div style="padding:12px 22px;border-bottom:1px solid #E8E0CC">
-          <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:8px">Market quality</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
-            <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Vacancy</span><span style="font-weight:600;font-size:10px;color:#2E7D52">low</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Crime</span><span style="font-weight:600;font-size:10px;color:#8A5E0A">moderate</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Jobs</span><span style="font-weight:600;font-size:10px;color:#2E7D52">strong</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Landlord laws</span><span style="font-weight:600;font-size:10px;color:#2E7D52">strong</span></div>
-          </div>
-        </div>
-
-        <!-- CTA -->
-        <div style="padding:12px 22px">
-          <div style="background:#2C2B2B;border-radius:3px;padding:11px 14px;font-size:12px;color:#F7F4EE;cursor:pointer">Open Cash Flow Analyzer for 77494 →</div>
-        </div>
-      </div>
-    </div>
-
-    <p style="font-size:11px;color:#9B9CAD;margin-top:16px" class="reveal">Data from HUD Fair Market Rents, Census ACS, and FBI UCR. Results are illustrative, not financial advice.</p>
-  </div>
-</section>
-
-<!-- JOURNEY: honest about what works today vs. what's coming -->
-<section class="journey" id="journey">
-  <div style="max-width:1100px;margin:0 auto;position:relative;z-index:1">
-    <div class="section-eyebrow reveal" style="color:var(--gold)">How it works today</div>
-    <h2 class="section-title light reveal">Four steps that<br><em>work right now.</em></h2>
-    <p class="section-body light reveal">The Lanvivo portal does these four things today. We're building toward the full vision below, but we're not going to claim things work that don't.</p>
-    <div class="journey-grid" style="grid-template-columns:repeat(4,1fr)">
-      <div class="step reveal">
-        <div class="step-head">
-          <div class="step-n">1</div>
-          <span class="step-status step-status-live">Live</span>
-        </div>
-        <div class="step-title">Score any rental market</div>
-        <div class="step-desc">Enter a zip code. Zipcode Rater scores it across 8 dimensions (vacancy, jobs, income and more for the zip code, plus statewide crime and landlord laws) and grades it A to D with a plain-English verdict.</div>
-      </div>
-      <div class="step reveal" style="transition-delay:.06s">
-        <div class="step-head">
-          <div class="step-n">2</div>
-          <span class="step-status step-status-live">Live</span>
-        </div>
-        <div class="step-title">Estimate ROI before you search</div>
-        <div class="step-desc">Enter a zip code and purchase price. Zipcode ROI shows gross yield, cap rate, cash-on-cash return, and up to a 30-year projection using real HUD rent data. No address needed.</div>
-      </div>
-      <div class="step reveal" style="transition-delay:.12s">
-        <div class="step-head">
-          <div class="step-n">3</div>
-          <span class="step-status step-status-live">Live</span>
-        </div>
-        <div class="step-title">Check loans &amp; analyze deals</div>
-        <div class="step-desc">The Mortgage Engine shows which DSCR, ITIN, and conventional products are worth exploring for your visa and income. The Cash Flow Analyzer runs the full numbers on any specific property.</div>
-      </div>
-      <div class="step reveal" style="transition-delay:.18s">
-        <div class="step-head">
-          <div class="step-n">4</div>
-          <span class="step-status step-status-live">Live</span>
-        </div>
-        <div class="step-title">Share the numbers</div>
-        <div class="step-desc">Generate clean PDF reports for your spouse, parents, CPA, or lender. Or send a link anyone can open without signing up. Built for sharing across borders and time zones.</div>
-      </div>
-    </div>
-    <!-- Roadmap note: honest about what isn't done yet -->
-    <div class="journey-roadmap reveal" style="transition-delay:.24s">
+    <div class="journey-roadmap" style="margin-top:14px;background:var(--mid)">
       <div class="journey-roadmap-label">On the roadmap</div>
       <div class="journey-roadmap-items">
         <span class="roadmap-pill">Lanvivo GPT: AI real estate guide</span>
