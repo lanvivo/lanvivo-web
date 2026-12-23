@@ -333,6 +333,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .start-band-inner { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
 }
+@media (max-width: 640px) { .hero-card .hc-phone-hide { display: none !important; } .hero-grid { gap: 28px; } }
 @media (max-width: 580px) { .w-form { flex-direction: column; } .survey-cta-meta { flex-wrap: wrap; gap: 18px; } }
 </style>
 </head>
@@ -406,8 +407,8 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
                   <div style="text-align:right"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:700;color:#8A5E0A;line-height:1">B</div><div style="font-size:10px;color:#9B9CAD">67 / 100</div></div>
                 </div>
                 <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;line-height:1.25;margin-bottom:5px">Strong market, thin cash flow at today's rates</div>
-                <div style="font-size:11.5px;color:#6B6C7E;line-height:1.5">6.5% gross yield clears the 5% floor. Texas landlord laws, job growth, and population inflow support a long hold. Cash flow is thin at 7% financing.</div>
-                <div style="font-size:11px;color:#9B9CAD;margin-top:6px">Texas · 77494 · $320,000 · 20% down · Rent: <strong style="color:#1A1C2A">$1,733/mo</strong> <span style="opacity:0.6">(HUD FMR)</span></div>
+                <div class="hc-phone-hide" style="font-size:11.5px;color:#6B6C7E;line-height:1.5">6.5% gross yield clears the 5% floor. Texas landlord laws, job growth, and population inflow support a long hold. Cash flow is thin at 7% financing.</div>
+                <div class="hc-phone-hide" style="font-size:11px;color:#9B9CAD;margin-top:6px">Texas · 77494 · $320,000 · 20% down · Rent: <strong style="color:#1A1C2A">$1,733/mo</strong> <span style="opacity:0.6">(HUD FMR)</span></div>
               </div>
 
               <!-- 3-col metric bars -->
@@ -433,7 +434,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
               </div>
 
               <!-- Cash flow + DSCR row -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 22px;border-bottom:1px solid #E8E0CC;background:rgba(46,125,82,0.03)">
+              <div class="hc-phone-hide" style="display:flex;align-items:center;justify-content:space-between;padding:11px 22px;border-bottom:1px solid #E8E0CC;background:rgba(46,125,82,0.03)">
                 <div>
                   <div style="font-size:11px;color:#6B6C7E">Monthly cash flow</div>
                   <div style="font-size:10px;color:#9B9CAD;margin-top:1px">after $1,712/mo mortgage</div>
@@ -445,7 +446,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
               </div>
 
               <!-- Market dims strip -->
-              <div style="padding:12px 22px;border-bottom:1px solid #E8E0CC">
+              <div class="hc-phone-hide" style="padding:12px 22px;border-bottom:1px solid #E8E0CC">
                 <div style="font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#9B9CAD;margin-bottom:8px">Market quality</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
                   <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #F0EAE0"><span style="color:#6B6C7E">Vacancy</span><span style="font-weight:600;font-size:10px;color:#2E7D52">low</span></div>
