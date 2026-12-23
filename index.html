@@ -759,20 +759,24 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
 const SUPABASE_URL = 'https://fumqbfxvtusnslkvacdz.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1bXFiZnh2dHVzbnNsa3ZhY2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NTczNjQsImV4cCI6MjA5NjQzMzM2NH0.w-yfWcBiFZJnosq7PQPxBIqGS2JZKxpHE-MqmCGwegE';
 
-// Defensive init: only create the client if the URL is configured AND the SDK
-// loaded successfully (an ad blocker or slow CDN could leave window.supabase undefined).
+// The Supabase SDK is loaded with `defer` in <head>, so it only runs after the
+// page has been parsed, which is after this inline script. Creating the client
+// here (as this file used to) always saw window.supabase as undefined, so the
+// waitlist and partner forms never reached the database. Instead the client is
+// created on first use, the same way survey.html does it.
 let _supabaseClient = null;
-try {
-  if (SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20 && window.supabase) {
-    _supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+function getSupabase() {
+  if (_supabaseClient) return _supabaseClient;
+  try {
+    const lib = window.supabase;
+    if (SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20 && lib && typeof lib.createClient === 'function') {
+      _supabaseClient = lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+  } catch (e) {
+    console.warn('Supabase client init failed; forms will be saved locally only.', e);
   }
-} catch (e) {
-  console.warn('Supabase client init failed; falling back to Formspree.', e);
+  return _supabaseClient;
 }
-// FIX: CDN declares `var supabase` globally; `const supabase` here throws "already declared".
-// Assign to the existing global instead of redeclaring it.
-supabase = _supabaseClient;
-const BACKEND_ENABLED = supabase !== null;
 
 // Scroll reveal. The reveal-ready class on <html> is what activates the
 // opacity-0 starting state — if this JS fails to run for any reason, the page
@@ -824,9 +828,10 @@ async function handleForm(e, form) {
 
   // Submit to Supabase
   let success = false;
-  if (BACKEND_ENABLED) {
+  const sb = getSupabase();
+  if (sb) {
     try {
-      const { error } = await supabase.from('gpt_waitlist').insert(
+      const { error } = await sb.from('gpt_waitlist').insert(
         { email, source }
       );
       // 23505 = unique_violation (email already on waitlist) → treat as success
@@ -1131,9 +1136,10 @@ async function submitPartnerForm() {
 
   // Insert into Supabase if configured. RLS policy allows anonymous inserts to
   // partner_applications but blocks reads (so applications can't be enumerated).
-  if (BACKEND_ENABLED) {
+  const sb = getSupabase();
+  if (sb) {
     try {
-      const { error } = await supabase.from('partner_applications').insert({
+      const { error } = await sb.from('partner_applications').insert({
         role: data.role,
         name: data.name,
         email: data.email,
