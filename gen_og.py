@@ -68,7 +68,7 @@ draw.text((X, 284), 'who crossed borders.', font=f_h, fill=WHITE)
 
 # ── Sub copy ──────────────────────────────────────────────────────────────
 f_sub = get_font(18)
-draw.text((X, 358), 'Visa-aware mortgage eligibility · Cash flow analysis', font=f_sub, fill=GRAY)
+draw.text((X, 358), 'Visa-aware mortgage options · Cash flow analysis', font=f_sub, fill=GRAY)
 draw.text((X, 384), 'Shareable reports · Free during beta', font=f_sub, fill=GRAY)
 
 # ── Pills ─────────────────────────────────────────────────────────────────

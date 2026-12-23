@@ -1,6 +1,6 @@
 # Lanvivo
 
-> US real estate platform built specifically for immigrant buyers — H-1B, F-1/OPT, ITIN, and foreign-national buyers. Provides visa-aware mortgage eligibility checking, property cash flow analysis, shareable reports, and a buying roadmap with a free shortlist of vetted professionals. Free during beta.
+> US real estate platform built specifically for immigrant buyers — H-1B, F-1/OPT, ITIN, and foreign-national buyers. Provides a visa-aware mortgage engine that shows which loan types to ask lenders about, property cash flow analysis, shareable reports, and a buying roadmap with a free shortlist of vetted professionals. Free during beta.
 
 Lanvivo addresses the gap left by mainstream real estate platforms like Zillow and Redfin, which are not designed for buyers who have ITINs instead of SSNs, short US credit histories, work visa restrictions, or cross-border financial situations. The platform helps this audience understand what they can buy, whether a deal makes financial sense, and how to navigate the US mortgage market.
 
@@ -16,7 +16,7 @@ Lanvivo addresses the gap left by mainstream real estate platforms like Zillow a
 
 ## Core features (live as of 2026)
 
-### Visa-Aware Mortgage Eligibility Engine
+### Visa-Aware Mortgage Engine
 Users enter visa type, years of US employment, income, credit score, and ITIN or SSN status. The engine shows which loan products are worth asking lenders about: DSCR loans, ITIN mortgages, foreign national mortgages, conventional financing, and FHA loans (for citizens and green card holders). It explains why each product does or does not apply. It does not decide whether a buyer qualifies; a lender does.
 
 ### Property Cash Flow Analyzer
@@ -29,7 +29,7 @@ Generates clean PDF-quality reports that can be shared via a public link (no sig
 For users who already own properties: tracks actual vs projected income and expenses over time, by year. Connects to the cash flow analyzer for comparison against original projections.
 
 ### Zipcode Rater and Zipcode ROI
-Score any US rental market by zip code across 8 dimensions, and estimate gross yield, cap rate, cash-on-cash return and cash flow for a purchase price using HUD Fair Market Rents and Census data.
+Score any US rental market by zip code across 8 dimensions (zip-level Census data plus statewide crime and landlord-law ratings and an estimated school score), and estimate gross yield, cap rate, cash-on-cash return and cash flow for a purchase price using HUD Fair Market Rents and Census data.
 
 ### Rental Tax Withholding
 For owners who are nonresidents for US tax purposes: shows the cost of the default 30% tax on gross rent and the election that taxes net income instead.
