@@ -1,0 +1,79 @@
+/* Shared base, nav and footer styles for the standalone pages (start.html, faq.html).
+   Copied from index.html so these pages match the landing page exactly. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --mid: #0A0E1A; --deep: #1A2A5E; --card: #101624;
+  --gold: #C8942A; --gl: #F0D080; --slate: #9BA8C8;
+  --muted: #6A7090; --cream: #F5F0E4; --off: #F2EEE4;
+  --rule: #E2DED4; --white: #ffffff; --ink: #1A1C2A;
+}
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { font-family: 'DM Sans', sans-serif; font-weight: 300; background: var(--mid); color: var(--cream); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; height: 64px;
+  background: rgba(10,14,26,0.94); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200,148,42,0.14);
+}
+.nav-logo { display: flex; align-items: center; gap: 11px; }
+.coin-mark {
+  width: 34px; height: 34px; position: relative;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.coin-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.coin-l {
+  font-family: 'Cormorant Garamond', serif; font-size: 16px;
+  font-weight: 600; font-style: italic; color: var(--gold);
+  position: relative; z-index: 1; line-height: 1;
+}
+.wordmark { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.5px; color: var(--white); }
+.wordmark span { color: var(--gold); }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; color: var(--slate); transition: color .2s; display: inline-flex; align-items: center; height: 64px; }
+.nav-links a:hover { color: var(--cream); }
+.nav-cta { background: var(--gold); color: var(--mid); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 9px 22px; border-radius: 3px; transition: opacity .2s; }
+.nav-cta:hover { opacity: .88; }
+/* Nav CTA group: Sign in (subtle) + Open portal (primary) live side-by-side */
+.nav-cta-group { display: flex; align-items: center; gap: 14px; }
+.nav-signin { font-size: 12px; font-weight: 500; letter-spacing: 0.5px; color: var(--slate); transition: color .2s; padding: 4px 0; }
+.nav-signin:hover { color: var(--cream); }
+
+/* Mobile hamburger button: hidden on desktop, shows below 900px */
+.nav-mobile-btn { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 8px 4px; margin-left: 10px; }
+.nav-mobile-btn span { display: block; width: 22px; height: 1.5px; background: var(--cream); transition: transform .25s, opacity .25s; }
+.nav-mobile-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-mobile-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-mobile-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile drawer: slides down from nav, full-width, links stacked vertically */
+.nav-drawer { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--mid); border-bottom: 1px solid rgba(200,148,42,0.18); padding: 8px 5vw 16px; flex-direction: column; z-index: 199; }
+.nav-drawer.open { display: flex; }
+.nav-drawer a { font-size: 14px; font-weight: 400; color: var(--cream); padding: 14px 0; border-bottom: 1px solid rgba(26,42,94,0.4); transition: color .15s; }
+.nav-drawer a:hover { color: var(--gold); }
+.nav-drawer a:last-child { border-bottom: none; }
+.nav-drawer-cta { color: var(--gold) !important; font-weight: 500 !important; }
+
+.btn-gold { display: inline-flex; align-items: center; background: var(--gold); color: var(--mid); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 12px 24px; border-radius: 3px; border: none; cursor: pointer; transition: opacity .2s; }
+.btn-gold:hover { opacity: .88; }
+.btn-outline { display: inline-flex; align-items: center; background: transparent; color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 11px 24px; border-radius: 3px; border: 1.5px solid rgba(200,148,42,.35); cursor: pointer; transition: border-color .2s; }
+.btn-outline:hover { border-color: var(--gold); }
+/* FOOTER */
+footer { background: #06080F; border-top: 1px solid rgba(200,148,42,.18); padding: 56px 5vw 36px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(26,42,94,.5); flex-wrap: wrap; }
+.footer-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--slate); margin-top: 8px; }
+.footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
+.footer-col h4 { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; transition: color .2s; }
+.footer-col a:hover { color: var(--cream); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; font-size: 11px; color: rgba(106,112,144,.55); flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-cta-group { display: none; }
+  .nav-mobile-btn { display: flex; }
+  .footer-top { flex-direction: column; }
+}

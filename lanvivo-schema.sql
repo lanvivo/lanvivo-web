@@ -92,7 +92,7 @@ create policy "Users can delete own properties" on public.saved_properties
 create table if not exists public.partner_leads (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references auth.users(id) on delete set null,  -- nullable for anonymous submissions
-  category text not null,          -- lender, cpa, property-manager, agent
+  category text not null,          -- lender, cpa, property-manager, agent, shortlist (start.html roadmap requests)
   cta_id text not null,
   name text,
   email text not null,

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start here · Your US home buying roadmap · Lanvivo</title>
+<meta name="description" content="Answer six questions about your visa status, timeline, down payment and state. Get the loan types, documents and tools that fit you, plus a free shortlist of vetted pros.">
+<link rel="canonical" href="https://lanvivo.com/start.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lanvivo.com/start.html">
+<meta property="og:site_name" content="Lanvivo">
+<meta property="og:title" content="Start here · Your US home buying roadmap · Lanvivo">
+<meta property="og:description" content="Answer six questions about your visa status, timeline, down payment and state. Get the loan types, documents and tools that fit you, plus a free shortlist of vetted pros.">
+<meta property="og:image" content="https://lanvivo.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lv-pages.css">
+<style>
+/* ── Start here: guided intake + roadmap + shortlist ── */
+.sh-hero { padding: 132px 5vw 64px; position: relative; overflow: hidden; }
+.sh-hero::before { content: ''; position: absolute; width: 620px; height: 620px; border-radius: 50%; background: var(--deep); opacity: .45; top: -240px; right: -220px; pointer-events: none; }
+.top-rule { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+.sh-hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+.section-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.sh-h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.06; color: var(--white); }
+.sh-h1 em { font-style: italic; color: var(--gl); }
+.sh-sub { font-size: 15px; line-height: 1.75; color: var(--slate); max-width: 620px; margin-top: 18px; }
+
+.sh-main { background: var(--off); color: var(--ink); padding: 64px 5vw 96px; }
+.sh-wrap { max-width: 860px; margin: 0 auto; }
+.sh-card { background: var(--white); border-top: 3px solid var(--gold); padding: 36px 38px 30px; box-shadow: 0 10px 40px rgba(10,14,26,0.06); }
+.sh-progress { height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; margin-bottom: 22px; }
+.sh-progress-bar { height: 4px; background: var(--gold); width: 0; transition: width .25s ease; }
+.sh-step-label { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.sh-q { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: 6px; }
+.sh-q-hint { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; min-height: 1px; }
+.sh-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sh-opt { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 14px 16px; border: 1px solid var(--rule); background: var(--white); border-radius: 3px; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--ink); transition: border-color .15s, background .15s; }
+.sh-opt:hover { border-color: rgba(200,148,42,0.55); }
+.sh-opt[aria-checked="true"] { border-color: var(--gold); background: rgba(200,148,42,0.07); box-shadow: inset 0 0 0 1px var(--gold); }
+.sh-opt-label { font-size: 14px; font-weight: 500; }
+.sh-opt-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.sh-select { width: 100%; padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; background: var(--white); grid-column: 1 / -1; }
+.sh-select:focus { outline: none; border-color: var(--gold); }
+.sh-quiz-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.sh-back { background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--muted); cursor: pointer; padding: 8px 0; }
+.sh-back:hover { color: var(--ink); }
+.sh-back[disabled] { visibility: hidden; }
+.sh-next { background: var(--mid); color: var(--cream); border: none; padding: 12px 26px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; border-radius: 3px; cursor: pointer; }
+.sh-next[disabled] { opacity: .35; cursor: not-allowed; }
+
+.sh-roadmap[hidden] { display: none; }
+.sh-rm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+.sh-rm-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.15; color: var(--ink); }
+.sh-rm-summary { font-size: 14px; color: var(--muted); line-height: 1.7; margin-top: 8px; max-width: 620px; }
+.sh-edit { flex-shrink: 0; background: transparent; border: 1px solid var(--rule); padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 12.5px; color: var(--ink); border-radius: 3px; cursor: pointer; }
+.sh-edit:hover { border-color: var(--gold); }
+.sh-rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); }
+.sh-rm-block { background: var(--white); padding: 26px 26px 22px; }
+.sh-rm-wide { grid-column: 1 / -1; }
+.sh-rm-label { font-size: 10px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #8A5E0A; margin-bottom: 14px; }
+.sh-loan { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid #F0EAE0; }
+.sh-loan:last-child { border-bottom: none; }
+.sh-loan-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+.sh-loan-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; grid-column: 1 / 2; }
+.sh-loan-down { font-size: 11px; color: var(--muted); grid-column: 1 / 2; }
+.sh-badge { grid-row: 1 / span 2; grid-column: 2; align-self: start; font-size: 10px; font-weight: 600; letter-spacing: .6px; padding: 4px 9px; border-radius: 20px; white-space: nowrap; }
+.sh-badge.fit { background: rgba(46,125,82,0.12); color: #2E7D52; }
+.sh-badge.gap { background: rgba(200,148,42,0.14); color: #8A5E0A; }
+.sh-rm-foot { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 10px; }
+.sh-rm-foot:empty { display: none; }
+.sh-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.55; color: var(--ink); }
+.sh-list li::marker { color: var(--gold); }
+.sh-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.sh-tool { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 3px; transition: border-color .15s; }
+.sh-tool:hover { border-color: var(--gold); }
+.sh-tool-name { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.sh-tool-why { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+
+.sh-shortlist { margin-top: 28px; background: var(--mid); color: var(--cream); padding: 34px 36px; border-left: 3px solid var(--gold); }
+.sh-sl-title { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400; line-height: 1.2; color: var(--white); margin-bottom: 10px; }
+.sh-sl-body { font-size: 13.5px; color: var(--slate); line-height: 1.7; max-width: 640px; margin-bottom: 22px; }
+.sh-sl-body a { color: var(--gl); border-bottom: 1px solid rgba(200,148,42,0.4); }
+.sh-fs { border: none; margin-bottom: 18px; }
+.sh-fs legend, .sh-field { font-size: 11px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; color: var(--slate); margin-bottom: 8px; }
+.req { color: var(--gold); margin-left: 3px; }
+.opt { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+.sh-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.sh-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--cream); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.sh-check input, .sh-consent input { width: 15px; height: 15px; accent-color: var(--gold); }
+.sh-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.sh-field { display: flex; flex-direction: column; gap: 6px; }
+.sh-field input { padding: 11px 13px; background: rgba(255,255,255,.06); border: 1px solid rgba(155,168,200,.25); border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--cream); text-transform: none; letter-spacing: 0; }
+.sh-field input:focus { outline: none; border-color: rgba(200,148,42,.6); }
+.sh-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.55; color: var(--slate); margin: 6px 0 16px; cursor: pointer; }
+.sh-consent input { margin-top: 2px; flex-shrink: 0; }
+.sh-consent a { color: var(--gl); }
+.sh-error { font-size: 13px; color: #F3A3A3; margin-bottom: 12px; }
+.sh-sl-submit[disabled] { opacity: .5; cursor: not-allowed; }
+.sh-sl-done { font-size: 14px; line-height: 1.7; color: var(--cream); }
+.sh-sl-done strong { color: var(--gl); font-weight: 500; }
+.sh-disclaimer { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 20px; }
+
+@media (max-width: 700px) {
+  .sh-card { padding: 28px 22px 24px; }
+  .sh-options, .sh-rm-grid, .sh-row { grid-template-columns: 1fr; }
+  .sh-rm-head { flex-direction: column; }
+  .sh-shortlist { padding: 28px 22px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="coin-mark">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17" cy="17" r="15.5" stroke="#C8942A" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="12.1" stroke="#C8942A" stroke-width="0.6" stroke-opacity="0.3"/>
+        <circle cx="17" cy="1.8"  r="1.8" fill="#C8942A"/>
+        <circle cx="17" cy="32.2" r="1.8" fill="#C8942A"/>
+        <circle cx="1.8"  cy="17" r="1.8" fill="#C8942A"/>
+        <circle cx="32.2" cy="17" r="1.8" fill="#C8942A"/>
+      </svg>
+      <span class="coin-l">L</span>
+    </div>
+    <div class="wordmark">lan<span>vivo</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="start.html" aria-current="page">Start here</a>
+    <a href="/#features">Features</a>
+    <a href="/#professionals">Agents &amp; lenders</a>
+    <a href="faq.html">FAQ</a>
+  </div>
+  <div class="nav-cta-group">
+    <a href="portal.html?tab=signin" class="nav-signin">Sign in</a>
+    <a href="portal.html?tab=signup" class="nav-cta">Get started free</a>
+  </div>
+  <button class="nav-mobile-btn" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer">
+  <a href="start.html">Start here</a>
+  <a href="/#features">Features</a>
+  <a href="/#professionals">Agents &amp; lenders</a>
+  <a href="faq.html">FAQ</a>
+  <a href="portal.html?tab=signin">Sign in</a>
+  <a href="portal.html?tab=signup" class="nav-drawer-cta">Get started free →</a>
+</div>
+
+<section class="sh-hero">
+  <div class="top-rule"></div>
+  <div class="sh-hero-inner">
+    <div class="section-eyebrow">Your buying roadmap</div>
+    <h1 class="sh-h1">Six questions.<br><em>Your path to a US home.</em></h1>
+    <p class="sh-sub">Tell us where you stand today. We'll show you which loan types are worth asking lenders about, which documents to start gathering, and which Lanvivo tools to open first. It takes about two minutes, and your answers stay in your browser unless you ask us for a shortlist.</p>
+  </div>
+</section>
+
+<section class="sh-main" id="intake">
+  <div class="sh-wrap">
+
+    <!-- QUIZ -->
+    <div class="sh-card" id="quiz">
+      <div class="sh-progress"><div class="sh-progress-bar" id="quiz-bar"></div></div>
+      <div class="sh-step-label" id="quiz-step-label">Question 1 of 6</div>
+      <h2 class="sh-q" id="quiz-q"></h2>
+      <p class="sh-q-hint" id="quiz-hint"></p>
+      <div class="sh-options" id="quiz-options" role="radiogroup"></div>
+      <div class="sh-quiz-actions">
+        <button type="button" class="sh-back" id="quiz-back">← Back</button>
+        <button type="button" class="sh-next" id="quiz-next" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div id="roadmap" class="sh-roadmap" hidden>
+      <div class="sh-rm-head">
+        <div>
+          <div class="section-eyebrow">Your roadmap</div>
+          <h2 class="sh-rm-title" id="rm-title"></h2>
+          <p class="sh-rm-summary" id="rm-summary"></p>
+        </div>
+        <button type="button" class="sh-edit" id="rm-edit">Change my answers</button>
+      </div>
+
+      <div class="sh-rm-grid">
+        <div class="sh-rm-block sh-rm-wide">
+          <div class="sh-rm-label">1 · Loan types worth asking about</div>
+          <div id="rm-loans"></div>
+          <p class="sh-rm-foot" id="rm-down-note"></p>
+        </div>
+        <div class="sh-rm-block">
+          <div class="sh-rm-label">2 · Documents to start gathering</div>
+          <ul class="sh-list" id="rm-docs"></ul>
+        </div>
+        <div class="sh-rm-block">
+          <div class="sh-rm-label">3 · Your next steps</div>
+          <ol class="sh-list sh-list-num" id="rm-steps"></ol>
+        </div>
+        <div class="sh-rm-block sh-rm-wide">
+          <div class="sh-rm-label">4 · Lanvivo tools to open first</div>
+          <div class="sh-tools" id="rm-tools"></div>
+        </div>
+      </div>
+
+      <!-- SHORTLIST -->
+      <div class="sh-shortlist" id="shortlist">
+        <div class="sh-sl-intro">
+          <div class="sh-rm-label" style="color:var(--gold)">5 · Your shortlist</div>
+          <h3 class="sh-sl-title">Interview 2 or 3 pros who've done this before.</h3>
+          <p class="sh-sl-body">Tell us who you need and we'll send you a shortlist of 2 or 3 lenders, agents or CPAs who have worked with buyers in your situation. You talk to them and pick, or pick no one. It's free for you, and the fee a partner pays Lanvivo is flat: it's the same whoever you choose and whether or not you buy. <a href="faq.html#how-we-make-money">How Lanvivo makes money</a></p>
+        </div>
+        <form id="sl-form" class="sh-sl-form" novalidate>
+          <fieldset class="sh-fs">
+            <legend>Who should be on your shortlist?<span class="req">*</span></legend>
+            <div class="sh-checks" id="sl-pros">
+              <label class="sh-check"><input type="checkbox" name="pros" value="lender"> Lender</label>
+              <label class="sh-check"><input type="checkbox" name="pros" value="agent"> Agent</label>
+              <label class="sh-check"><input type="checkbox" name="pros" value="cpa"> CPA</label>
+            </div>
+          </fieldset>
+          <fieldset class="sh-fs">
+            <legend>Languages you'd like them to speak <span class="opt">(optional)</span></legend>
+            <div class="sh-checks sh-checks-4" id="sl-langs"></div>
+          </fieldset>
+          <div class="sh-row">
+            <label class="sh-field">Your name<span class="req">*</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="sh-field">Email<span class="req">*</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <div class="sh-row">
+            <label class="sh-field">Phone <span class="opt">(optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+            <div></div>
+          </div>
+          <label class="sh-consent"><input type="checkbox" name="consent" required> I agree that Lanvivo can share my name, email, phone (if given) and my roadmap answers with the professionals on my shortlist, as described in the <a href="/privacy.html">Privacy Policy</a>.</label>
+          <p class="sh-error" id="sl-error" role="alert" hidden></p>
+          <button type="submit" class="btn-gold sh-sl-submit" id="sl-submit">Send me my shortlist →</button>
+        </form>
+        <div class="sh-sl-done" id="sl-done" hidden></div>
+      </div>
+
+      <p class="sh-disclaimer">This roadmap is general education, not financial, legal, tax or mortgage advice, and it doesn't mean you qualify for any loan. Only a licensed lender can tell you that. Down payments shown are common ranges, and each lender sets its own rules.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="coin-mark" style="width:28px;height:28px">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17" cy="17" r="15.5" stroke="#C8942A" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="12.1" stroke="#C8942A" stroke-width="0.6" stroke-opacity="0.3"/>
+        <circle cx="17" cy="1.8"  r="1.8" fill="#C8942A"/>
+        <circle cx="17" cy="32.2" r="1.8" fill="#C8942A"/>
+        <circle cx="1.8"  cy="17" r="1.8" fill="#C8942A"/>
+        <circle cx="32.2" cy="17" r="1.8" fill="#C8942A"/>
+      </svg>
+      <span class="coin-l" style="font-size:13px">L</span>
+    </div>
+        <div class="wordmark" style="font-size:15px">lan<span>vivo</span></div>
+      </div>
+      <div class="footer-tagline">Land that lives for you.</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">hello@lanvivo.com</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="start.html">Your buying roadmap</a>
+        <a href="portal.html?tab=signup">Open portal</a>
+        <a href="portal.html?tab=signup">Mortgage Engine</a>
+        <a href="portal.html?tab=signup">Cash Flow Analyzer</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="survey.html">Take the survey</a>
+        <a href="/#professionals">Become a partner</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Lanvivo. All rights reserved.</span>
+    <span>Built for the one who crossed borders.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="start.js" defer></script>
+<script>
+// Mobile nav drawer toggle (same behaviour as index.html)
+(function () {
+  const t = document.getElementById('nav-toggle');
+  const d = document.getElementById('nav-drawer');
+  if (!t || !d) return;
+  t.addEventListener('click', () => {
+    const open = d.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    d.classList.remove('open'); t.setAttribute('aria-expanded', 'false');
+  }));
+})();
+</script>
+</body>
+</html>

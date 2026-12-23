@@ -31,6 +31,12 @@ For users who already own properties: tracks actual vs projected income and expe
 ### Lanvivo GPT
 Conversational AI trained on US real estate law, mortgage products, and immigration context. Answers questions like "Can I buy a home on an H-1B?", "What is a DSCR loan?", or "Which markets have the best cap rates for foreign nationals?" Available in 6 languages: English, Spanish, Hindi, Mandarin Chinese, Yoruba, Portuguese.
 
+### Start here: buying roadmap and shortlist
+At lanvivo.com/start.html, buyers answer six questions (status, goal, timeline, down payment, US credit history, state) and get a roadmap: loan types worth asking lenders about, documents to gather, next steps for their timeline, and which Lanvivo tools to use first. They can then request a free shortlist of 2 or 3 vetted lenders, agents or CPAs with visa and ITIN experience.
+
+### FAQ
+lanvivo.com/faq.html explains what Lanvivo costs (free for buyers during beta), how it makes money (flat partner fees that don't depend on who a buyer picks or whether they buy), and that Lanvivo is not a real estate brokerage, lender or financial advisor.
+
 ## Roadmap (rolling out through 2026)
 
 - ROI Explorer: 40,000 US zip codes ranked by investment potential with Lanvivo ROI Score (0–100)
