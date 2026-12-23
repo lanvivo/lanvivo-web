@@ -7269,17 +7269,20 @@ function applyHardcodedTranslations(lang) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   document.documentElement.lang = lang;
 
-  // Nav section labels
-  const navSectionLabels = document.querySelectorAll('.nav-section-label');
-  if (navSectionLabels[0]) navSectionLabels[0].textContent = t.nav_main;
-  if (navSectionLabels[1]) navSectionLabels[1].textContent = t.nav_tools;
-  if (navSectionLabels[2]) navSectionLabels[2].textContent = t.nav_account;
+  // Nav section labels — matched by their English text, so a reordered sidebar
+  // can't put a label on the wrong section. Labels with no translation stay English.
+  const sectionKeys = { 'Main':'nav_main', 'Account':'nav_account' };
+  document.querySelectorAll('.nav-section-label').forEach(el => {
+    if (!el.dataset.en) el.dataset.en = el.textContent.trim();
+    const key = sectionKeys[el.dataset.en];
+    el.textContent = (key && t[key]) ? t[key] : el.dataset.en;
+  });
 
-  // Nav item labels — order must match the sidebar DOM order exactly
-  const navKeys = ['dashboard','cashflow','market','roi','properties','mortgage','gpt','account'];
-  const navItemLabels = document.querySelectorAll('.nav-label');
-  navItemLabels.forEach((lbl, i) => {
-    if (navKeys[i] && t[navKeys[i]]) lbl.textContent = t[navKeys[i]];
+  // Nav item labels — matched by the item's id (nav-<page>), not by position
+  document.querySelectorAll('.nav-item .nav-label').forEach(lbl => {
+    if (!lbl.dataset.en) lbl.dataset.en = lbl.textContent.trim();
+    const page = (lbl.closest('.nav-item')?.id || '').replace(/^nav-/, '');
+    lbl.textContent = (page && t[page]) ? t[page] : lbl.dataset.en;
   });
 
   // Sidebar sign out
