@@ -161,7 +161,7 @@ nav {
 .hero-h1 em { font-style: italic; color: var(--gl); }
 .hero-sub { font-size: clamp(14px, 1.4vw, 16px); font-weight: 300; line-height: 1.78; color: var(--slate); max-width: 540px; margin-top: 22px; opacity: 0; animation: fadeUp .7s .4s forwards; }
 
-/* Hero CTAs: primary portal button + secondary waitlist link, side-by-side */
+/* Hero CTAs: primary portal button + secondary roadmap link, side-by-side */
 .hero-cta-row { display: flex; align-items: center; gap: 22px; margin-top: 34px; flex-wrap: wrap; opacity: 0; animation: fadeUp .7s .55s forwards; }
 .hero-cta-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--mid); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; padding: 14px 28px; border-radius: 3px; transition: opacity .2s, transform .15s; }
 .hero-cta-primary:hover { opacity: 0.92; transform: translateY(-1px); }
@@ -663,20 +663,16 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   </div>
 </section>
 
-<!-- WAITLIST -->
-<section class="waitlist" id="waitlist">
+<!-- CLOSING CTA (the email waitlist was removed Dec 2026: the portal is open, so sign-up is the ask) -->
+<section class="waitlist" id="get-started">
   <div class="waitlist-inner">
-    <div class="section-eyebrow reveal" style="text-align:center;margin-bottom:14px">Stay in the loop</div>
+    <div class="section-eyebrow reveal" style="text-align:center;margin-bottom:14px">Get started</div>
     <h2 class="w-title reveal">Land that lives<br><em>for you.</em></h2>
-    <p class="w-sub reveal">The portal is free and open now. Zipcode Rater, Zipcode ROI, Mortgage Engine, Cash Flow Analyzer, and the Rental Tax Withholding calculator are all live. We're still building Lanvivo GPT and growing our network of lenders, agents and CPAs. Join the waitlist and we'll let you know as each piece ships.</p>
-    <form class="w-form reveal" onsubmit="handleForm(event,this)">
-      <input type="email" name="email" placeholder="Your email address" required>
-      <input type="hidden" name="source" value="waitlist">
-      <button type="submit">Join the waitlist</button>
-    </form>
-    <p class="w-note reveal">No spam. We'll only email when something new launches.</p>
-    <div class="waitlist-divider reveal"><span>or skip the wait</span></div>
-    <a href="portal.html?tab=signup" class="btn-gold reveal" style="margin-top:4px">Analyze a property now →</a>
+    <p class="w-sub reveal">The portal is free and open now. Zipcode Rater, Zipcode ROI, Mortgage Engine, Cash Flow Analyzer, and the Rental Tax Withholding calculator are all live.</p>
+    <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="portal.html?tab=signup" class="btn-gold">Analyze a property now →</a>
+      <a href="start.html" class="btn-outline">Get your roadmap</a>
+    </div>
   </div>
 </section>
 
@@ -717,7 +713,6 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
         <h4>Company</h4>
         <a href="faq.html">FAQ</a>
         <a href="survey.html">Take the survey</a>
-        <a href="#waitlist">Join the waitlist</a>
         <a href="portal.html?tab=signin">Sign in</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Service</a>
@@ -734,7 +729,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
 // ════════════════════════════════════════════════════════════════════════════
 // SUPABASE CONFIG
 // Set the same values used in the portal. The landing page uses the anon key
-// only to INSERT into the waitlist + survey_responses + partner_applications
+// only to INSERT into partner_applications
 // tables. RLS policies prevent reads, so this is safe to expose client-side.
 // ════════════════════════════════════════════════════════════════════════════
 const SUPABASE_URL = 'https://fumqbfxvtusnslkvacdz.supabase.co';
@@ -788,56 +783,6 @@ function closeMobileNav() {
   if (_navToggle) _navToggle.setAttribute('aria-expanded', 'false');
 }
 
-// Form handler: writes to Supabase if configured, otherwise falls back to Formspree.
-// Either way, also writes to localStorage as a recoverable backup.
-async function handleForm(e, form) {
-  e.preventDefault();
-  const btn = form.querySelector('button');
-  const input = form.querySelector('input[type=email]');
-  const email = input.value.trim();
-  const source = form.querySelector('input[name="source"]')?.value || 'waitlist';
-  if (!email) return;
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-
-  // Always save locally as a backup
-  try {
-    const list = JSON.parse(localStorage.getItem('lv_waitlist_local') || '[]');
-    list.push({ email, source, ts: Date.now() });
-    localStorage.setItem('lv_waitlist_local', JSON.stringify(list));
-  } catch(_) {}
-
-  // Submit to Supabase
-  let success = false;
-  const sb = getSupabase();
-  if (sb) {
-    try {
-      const { error } = await sb.from('gpt_waitlist').insert(
-        { email, source }
-      );
-      // 23505 = unique_violation (email already on waitlist) → treat as success
-      if (!error || error.code === '23505') success = true;
-      else console.error('Waitlist insert error:', error);
-    } catch(err) { console.error('Waitlist error:', err); }
-  } else {
-    // Supabase not yet configured — local backup is the record, treat as success
-    success = true;
-  }
-
-  if (success) {
-    btn.textContent = "You're on the list";
-    btn.style.background = '#1A5C3A';
-    btn.style.color = '#D4EDDF';
-    input.value = '';
-    input.placeholder = 'Thanks. We will be in touch.';
-    input.disabled = true;
-  } else {
-    btn.textContent = 'Something went wrong. Try again.';
-    btn.style.background = '#C02020';
-    btn.style.color = '#fff';
-    btn.disabled = false;
-  }
-}
 </script>
 
 <!-- ════════════════════════════════════════════════════════════════════

@@ -48,7 +48,7 @@ lanvivo.com/faq.html explains what Lanvivo costs (free for buyers during beta), 
 
 ## Pages
 
-- [Homepage](https://lanvivo.com/): Product overview, feature descriptions, waitlist signup
+- [Homepage](https://lanvivo.com/): Product overview and feature descriptions
 - [Portal](https://lanvivo.com/portal): The free tool — mortgage engine, cash flow analyzer, property tracker (free account required to save work)
 - [Start here](https://lanvivo.com/start.html): Buying roadmap and shortlist request
 - [FAQ](https://lanvivo.com/faq.html): Costs, how Lanvivo makes money, and why it is not a brokerage
