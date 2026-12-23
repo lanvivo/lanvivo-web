@@ -10,6 +10,22 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Start here: guided intake and roadmap -->
+  <url>
+    <loc>https://lanvivo.com/start.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- FAQ -->
+  <url>
+    <loc>https://lanvivo.com/faq.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Survey -->
   <url>
     <loc>https://lanvivo.com/survey.html</loc>
