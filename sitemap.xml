@@ -18,14 +18,6 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Find a pro: approved lenders, agents and CPAs -->
-  <url>
-    <loc>https://lanvivo.com/pros.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <!-- FAQ -->
   <url>
     <loc>https://lanvivo.com/faq.html</loc>
