@@ -146,12 +146,12 @@ function openIntro(id) {
     ${p.sample ? '<p class="pr-sample" style="margin-bottom:14px">This is a sample profile, so this request won\u2019t be sent anywhere.</p>' : ''}
     <form id="pr-form" novalidate>
       <div class="pr-row">
-        <label class="pr-field">Your name<span class="req">*</span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="pr-field">Email<span class="req">*</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="pr-field"><span>Your name<span class="req">*</span></span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="pr-field"><span>Email<span class="req">*</span></span><input type="email" name="email" autocomplete="email" required></label>
       </div>
-      <label class="pr-field">Phone <span class="opt">(optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
-      <label class="pr-field">What would you like help with? <span class="opt">(optional)</span><textarea name="message" rows="3" maxlength="600" placeholder="For example: I'm on an H-1B and want to buy in Little Rock next spring."></textarea></label>
-      <label class="pr-consent"><input type="checkbox" name="consent" required> I agree that Lanvivo can share my name, email, phone (if given) and my note with ${first}, as described in the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+      <label class="pr-field"><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
+      <label class="pr-field"><span>What would you like help with? <span class="opt">(optional)</span></span><textarea name="message" rows="3" maxlength="600" placeholder="For example: I'm on an H-1B and want to buy in Little Rock next spring."></textarea></label>
+      <label class="pr-consent"><input type="checkbox" name="consent" required> <span>I agree that Lanvivo can share my name, email, phone (if given) and my note with ${first}, as described in the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <div class="pr-err" id="pr-err" role="alert" hidden></div>
       <div class="pr-m-actions">
         <button type="button" class="pr-cancel" data-close>Cancel</button>
