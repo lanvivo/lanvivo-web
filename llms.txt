@@ -37,6 +37,9 @@ For owners who are nonresidents for US tax purposes: shows the cost of the defau
 ### Start here: buying roadmap and shortlist
 At lanvivo.com/start.html, buyers answer six questions (status, goal, timeline, down payment, US credit history, state) and get a roadmap: loan types worth asking lenders about, documents to gather, next steps for their timeline, and which Lanvivo tools to use first. They can then request a free shortlist of 2 or 3 vetted lenders, agents or CPAs with visa and ITIN experience.
 
+### Find a pro
+lanvivo.com/pros.html lists lenders, agents and CPAs who applied to Lanvivo and were approved, with the states, languages and experience each one chose to show. Buyers can filter by type, state and language and ask Lanvivo for an introduction. Pros pay a flat listing fee, never per referral. Phone numbers and emails are not published.
+
 ### FAQ
 lanvivo.com/faq.html explains what Lanvivo costs (free for buyers during beta), how it makes money (flat listing fees from partners, not per-referral fees, that don't depend on who a buyer picks or whether they buy), and that Lanvivo is not a real estate brokerage, lender or financial advisor.
 
@@ -51,6 +54,7 @@ lanvivo.com/faq.html explains what Lanvivo costs (free for buyers during beta), 
 - [Homepage](https://lanvivo.com/): Product overview and feature descriptions
 - [Portal](https://lanvivo.com/portal): The free tool — mortgage engine, cash flow analyzer, property tracker (free account required to save work)
 - [Start here](https://lanvivo.com/start.html): Buying roadmap and shortlist request
+- [Find a pro](https://lanvivo.com/pros.html): Approved lenders, agents and CPAs, with intro requests
 - [FAQ](https://lanvivo.com/faq.html): Costs, how Lanvivo makes money, and why it is not a brokerage
 - [Survey](https://lanvivo.com/survey.html): Community survey to understand immigrant buyer needs
 

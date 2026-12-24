@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Pros · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F5F0E4;--surface:#FFFFFF;--ink:#1A1C2A;--muted:#6A7090;--rule:#DDD8CC;--gold:#B8821E;--gold-l:#C8942A;--deep:#1A2A5E;--pos:#2E7D52;--warn:#8A5E0A;--neg:#C62828;--panel:#F7F4EE}
+body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--bg);color:var(--ink);min-height:100vh;font-size:14px}
+button{font-family:inherit}
+#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0A0E1A;padding:24px;z-index:50}
+#gate.hide{display:none}
+.gate-box{width:100%;max-width:380px}
+.gate-card{background:#fff;border-radius:4px;padding:28px}
+.gate-card h1{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:4px}
+.gate-card p{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.gate-f{margin-bottom:13px}
+.gate-f label{display:block;font-size:10px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:#4A5070;margin-bottom:6px}
+.gate-f input{width:100%;background:var(--bg);border:1px solid var(--rule);border-radius:3px;padding:11px 13px;font-family:inherit;font-size:14px;color:var(--ink);outline:none}
+.gate-btn{width:100%;background:var(--gold-l);color:#fff;font-size:14px;font-weight:500;padding:12px;border:none;border-radius:3px;cursor:pointer;margin-top:6px}
+.gate-err{background:#FDECEA;color:#8B2020;padding:9px 13px;border-radius:3px;font-size:12.5px;margin-bottom:13px;display:none}
+.shell{display:none;padding:22px 20px 60px}
+.shell.on{display:block}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Cormorant Garamond',serif;font-size:17px}
+.coin{width:28px;height:28px;border:1.6px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:13px}
+.btn{background:transparent;border:1px solid var(--rule);border-radius:3px;padding:8px 14px;font-size:12.5px;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold-l);border-color:var(--gold-l);color:#fff;font-weight:500}
+.btn.danger{color:var(--neg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin-bottom:4px}
+.sub{font-size:12.5px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:7px 13px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sec-h{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;margin-bottom:10px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.meta{font-size:12px;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:10px;text-transform:uppercase;vertical-align:middle}
+.pill.new{background:rgba(26,42,94,.1);color:var(--deep)}
+.pill.approved,.pill.live{background:rgba(46,125,82,.12);color:var(--pos)}
+.pill.declined{background:rgba(198,40,40,.1);color:var(--neg)}
+.pill.hidden{background:rgba(138,94,10,.12);color:var(--warn)}
+.priv{background:var(--panel);border-left:3px solid var(--warn);padding:9px 12px;margin:12px 0 8px;font-size:12.5px;line-height:1.6}
+.priv b{font-weight:600;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:2px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:4px 12px;font-size:12.5px;line-height:1.5;margin-top:8px}
+.kv dt{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+textarea,input[type=text],input[type=url],input[type=number],select{width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);background:#FAF8F4;border:1px solid var(--rule);border-radius:3px;padding:9px 11px}
+textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+.notes{margin-top:10px}
+.notes label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.empty{font-size:13px;color:var(--muted);font-style:italic;padding:10px 0}
+.flash{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;font-size:13px;z-index:400;display:none;max-width:90vw}
+/* editor */
+.ed-bg{position:fixed;inset:0;background:rgba(10,14,26,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:300;overflow-y:auto}
+.ed-bg.open{display:flex}
+.ed{background:var(--surface);width:100%;max-width:720px;border-top:3px solid var(--gold);border-radius:3px;padding:24px 24px 20px}
+.ed h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:4px}
+.ed .sub{margin-bottom:14px}
+.ed-row{display:grid;grid-template-columns:86px 150px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid #F0EAE0}
+.ed-row .show{font-size:12px;display:flex;gap:6px;align-items:center;padding-top:9px;color:var(--muted)}
+.ed-row .lbl{font-size:12.5px;padding-top:9px}
+.ed-row .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.ed-pub{display:flex;gap:10px;align-items:flex-start;background:var(--panel);padding:12px 14px;margin:14px 0;font-size:13px;line-height:1.55}
+.ed-err{background:#FDECEA;color:#8B2020;font-size:12.5px;padding:9px 12px;border-radius:3px;margin-bottom:10px;display:none}
+.ed-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.preview-card{border:1px dashed var(--rule);padding:12px 14px;margin-top:6px;font-size:12.5px;line-height:1.55;background:#FCFBF8}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:9.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:7px 8px;border-bottom:1.5px solid var(--rule)}
+td{padding:8px;border-bottom:1px solid #F0EAE0;vertical-align:top}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:3px}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-top:6px}
+  .ed{padding:20px 16px}
+  .ed-row{grid-template-columns:1fr;gap:4px}
+  .ed-row .show{padding-top:0;order:2}
+  .ed-row .lbl{padding-top:0;font-weight:500}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-box">
+    <div class="gate-card">
+      <h1>Sign in</h1>
+      <p>Restricted access.</p>
+      <div class="gate-err" id="gate-err"></div>
+      <div class="gate-f"><label for="g-email">Email</label><input type="email" id="g-email" autocomplete="username"></div>
+      <div class="gate-f"><label for="g-pw">Password</label><input type="password" id="g-pw" autocomplete="current-password"></div>
+      <button class="gate-btn" id="g-btn" type="button">Sign in</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell" id="shell">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="coin">L</div>Pros</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="admin.html">Analytics</a>
+        <a class="btn" href="pros.html" target="_blank" rel="noopener">Open Find a pro</a>
+        <button class="btn" type="button" id="refresh-btn">Refresh</button>
+        <button class="btn" type="button" id="signout-btn">Sign out</button>
+      </div>
+    </div>
+
+    <div id="denied" class="card" hidden><p>This account does not have admin access.</p></div>
+
+    <div id="main" hidden>
+      <h2>Pro applications</h2>
+      <p class="sub">Phone, email and your notes stay private here. Customers only ever see the public profile you approve, and only the fields you tick.</p>
+      <div class="tabs" id="app-tabs" role="group" aria-label="Filter applications">
+        <button class="tab" data-f="new" aria-pressed="true">New</button>
+        <button class="tab" data-f="approved" aria-pressed="false">Approved</button>
+        <button class="tab" data-f="declined" aria-pressed="false">Declined</button>
+        <button class="tab" data-f="" aria-pressed="false">All</button>
+      </div>
+      <div id="apps"></div>
+
+      <div class="sec-h">Public profiles</div>
+      <div id="profiles"></div>
+
+      <div class="sec-h">Requests from customers</div>
+      <p class="sub" style="margin-bottom:10px">Intro requests from Find a pro and shortlist requests from Start here. Contact details here are private.</p>
+      <div id="leads"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ed-bg" id="ed-bg">
+  <div class="ed" role="dialog" aria-modal="true" aria-labelledby="ed-title">
+    <h3 id="ed-title">Public profile</h3>
+    <p class="sub" id="ed-sub"></p>
+    <div class="ed-err" id="ed-err" role="alert"></div>
+    <div id="ed-fields"></div>
+    <label class="ed-pub"><input type="checkbox" id="ed-publish"> <span><strong>Show on Find a pro.</strong> Leave this unticked to save the profile without customers seeing it yet.</span></label>
+    <div class="sec-h" style="margin-top:6px">What customers will see</div>
+    <div class="preview-card" id="ed-preview"></div>
+    <div class="ed-foot" style="margin-top:14px">
+      <button class="btn" type="button" id="ed-cancel">Cancel</button>
+      <button class="btn primary" type="button" id="ed-save">Save profile</button>
+    </div>
+  </div>
+</div>
+
+<div class="flash" id="flash" role="status"></div>
+
+<script>
+const SUPABASE_URL = 'https://fumqbfxvtusnslkvacdz.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1bXFiZnh2dHVzbnNsa3ZhY2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NTczNjQsImV4cCI6MjA5NjQzMzM2NH0.w-yfWcBiFZJnosq7PQPxBIqGS2JZKxpHE-MqmCGwegE';
+// Same session storage key as admin.html, so one sign-in covers both pages.
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, storageKey: 'lv-admin-auth' }
+});
+
+const US = ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+const ROLE_LABEL = { lender:'Lender', agent:'Agent', cpa:'CPA', property_manager:'Property manager', other:'Pro' };
+const DETAIL_LABEL = { nmls:'NMLS ID', products:'Loan products', states:'States licensed', loan_range:'Loan size range', visa_experience:'Visa-holder experience', story:'Their note', brokerage:'Brokerage', license:'License', markets:'Markets', languages:'Languages', firm:'Firm', license_states:'States licensed', specialties:'Specialties', years:'Years of practice', consult:'Free first consult', company:'Company' };
+const SKIP_DETAIL = new Set(['name','email','phone']);
+
+let apps = [], profiles = [], leads = [], appFilter = 'new', editing = null;
+
+function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d){ return d ? new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : ''; }
+function flash(msg){ const f=document.getElementById('flash'); f.textContent=msg; f.style.display='block'; clearTimeout(flash._t); flash._t=setTimeout(()=>f.style.display='none',3200); }
+function list(v){ return Array.isArray(v) ? v : (v ? [v] : []); }
+function splitList(s){ return String(s||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean); }
+
+// "TX, FL, ca" / "all 50" / "TX-0123456" -> ['TX','FL','CA'] or ['ALL']
+function parseStates(s){
+  const txt = String(Array.isArray(s) ? s.join(',') : (s||''));
+  if (/\ball\s*50\b|\ball states\b|^\s*all\s*$/i.test(txt)) return ['ALL'];
+  const out = [];
+  // A list item that is just two letters counts in any case ("tx, fl").
+  // Inside longer text only capitals count, so "or" and "in" aren't read as Oregon or Indiana.
+  txt.split(/[,;\/\n]+/).map(x => x.trim()).filter(Boolean).forEach(item => {
+    const toks = /^[A-Za-z]{2}$/.test(item) ? [item.toUpperCase()] : (item.match(/\b[A-Z]{2}\b/g) || []);
+    toks.forEach(t => { if (US.includes(t) && !out.includes(t)) out.push(t); });
+  });
+  return out;
+}
+
+// Build the first draft of a public profile from an application.
+// Only fields a customer could reasonably see are prefilled; contact details never are.
+function draftFromApp(a){
+  const d = a.details || {};
+  const base = { application_id:a.id, role:a.role, display_name:a.name || '', company:a.company || '', headline:'', bio:d.story || '',
+    languages:list(d.languages), states:[], markets:'', specialties:[], visa_experience:'', license_public:'', website:'', sort_order:100, is_published:false };
+  if (a.role === 'lender'){
+    base.states = parseStates(d.states); base.specialties = list(d.products);
+    base.visa_experience = d.visa_experience || ''; base.license_public = d.nmls ? 'NMLS #' + String(d.nmls).replace(/^#?\s*(nmls)?\s*#?\s*/i,'') : '';
+  } else if (a.role === 'agent'){
+    base.states = parseStates(d.license); base.markets = d.markets || '';
+    base.visa_experience = d.visa_experience ? d.visa_experience + ' with visa-holder buyers' : ''; base.license_public = d.license || '';
+  } else if (a.role === 'cpa'){
+    base.states = parseStates(d.license_states); base.specialties = list(d.specialties);
+    base.visa_experience = d.years ? d.years + ' of practice' : '';
+  }
+  return base;
+}
+
+// Field definitions for the editor. defaultShow: ticked when the draft has a value.
+const FIELDS = [
+  { k:'display_name', label:'Name', type:'text', required:true },
+  { k:'company', label:'Company', type:'text' },
+  { k:'headline', label:'One-line intro', type:'text', hint:'Optional, up to 200 characters. Written by you, e.g. "Loan officer for H-1B buyers in Texas."', max:200 },
+  { k:'states', label:'States licensed', type:'list', hint:'Two-letter codes, comma-separated, or ALL.' },
+  { k:'markets', label:'Markets', type:'text' },
+  { k:'languages', label:'Languages', type:'list' },
+  { k:'specialties', label:'Specialties / loan types', type:'list' },
+  { k:'visa_experience', label:'Experience', type:'text' },
+  { k:'license_public', label:'License shown', type:'text', hint:'Public license or NMLS number customers can look up.' },
+  { k:'website', label:'Website', type:'url', hint:'Must start with https://' },
+  { k:'bio', label:'About', type:'textarea', hint:'Their own words from the application. Off by default; tick to show.', max:1200, defaultOff:true },
+  { k:'sort_order', label:'Order', type:'number', hint:'Lower shows first. 100 is the default.', always:true },
+];
+
+function fieldValueText(f, v){
+  if (f.type === 'list') return list(v).join(', ');
+  return v == null ? '' : String(v);
+}
+
+function openEditor(draft, existing){
+  editing = { draft, existing };
+  const a = apps.find(x => x.id === draft.application_id);
+  document.getElementById('ed-title').textContent = (existing ? 'Edit profile: ' : 'Approve: ') + (draft.display_name || 'pro');
+  document.getElementById('ed-sub').textContent = a
+    ? 'Prefilled from their ' + (ROLE_LABEL[a.role]||'').toLowerCase() + ' application. Untick anything you don\u2019t want customers to see. Phone and email are never part of a profile.'
+    : 'Phone and email are never part of a profile.';
+  document.getElementById('ed-fields').innerHTML = FIELDS.map(f => {
+    const v = fieldValueText(f, draft[f.k]);
+    const show = f.required || f.always ? '<span class="show">Always</span>'
+      : `<label class="show"><input type="checkbox" data-show="${f.k}" ${v && !(f.defaultOff && !existing) ? 'checked' : ''}> Show</label>`;
+    const input = f.type === 'textarea'
+      ? `<textarea data-k="${f.k}" rows="3" maxlength="${f.max||1200}">${esc(v)}</textarea>`
+      : `<input type="${f.type==='list'?'text':f.type}" data-k="${f.k}" value="${esc(v)}"${f.max?` maxlength="${f.max}"`:''}>`;
+    return `<div class="ed-row">${show}<div class="lbl">${esc(f.label)}${f.required?' *':''}</div><div>${input}${f.hint?`<div class="hint">${esc(f.hint)}</div>`:''}</div></div>`;
+  }).join('');
+  document.getElementById('ed-publish').checked = !!draft.is_published;
+  document.getElementById('ed-err').style.display = 'none';
+  const bg = document.getElementById('ed-bg');
+  bg.classList.add('open');
+  bg.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', renderPreview));
+  bg.querySelectorAll('input[type=checkbox]').forEach(el => el.addEventListener('change', renderPreview));
+  renderPreview();
+}
+function closeEditor(){ document.getElementById('ed-bg').classList.remove('open'); editing = null; }
+
+// Read the editor into a row containing only public columns.
+function readEditor(){
+  const row = { role: editing.draft.role, application_id: editing.draft.application_id || null };
+  FIELDS.forEach(f => {
+    const el = document.querySelector(`#ed-fields [data-k="${f.k}"]`);
+    const box = document.querySelector(`#ed-fields [data-show="${f.k}"]`);
+    const shown = f.required || f.always || (box && box.checked);
+    let v = el ? el.value.trim() : '';
+    if (f.k === 'states') row.states = shown ? (v.toUpperCase().trim()==='ALL' ? ['ALL'] : parseStates(v)) : [];
+    else if (f.type === 'list') row[f.k] = shown ? splitList(v) : [];
+    else if (f.type === 'number') row[f.k] = Number.isFinite(parseInt(v,10)) ? parseInt(v,10) : 100;
+    else row[f.k] = shown && v ? v : null;
+  });
+  row.is_published = document.getElementById('ed-publish').checked;
+  return row;
+}
+
+function renderPreview(){
+  if (!editing) return;
+  const r = readEditor();
+  const bits = [];
+  bits.push(`<div style="font-size:9.5px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold)">${esc(ROLE_LABEL[r.role]||'Pro')}</div>`);
+  bits.push(`<div class="name">${esc(r.display_name||'(name)')}</div>`);
+  if (r.company) bits.push(`<div class="meta">${esc(r.company)}</div>`);
+  if (r.headline) bits.push(`<div style="margin-top:6px">${esc(r.headline)}</div>`);
+  if (r.bio) bits.push(`<div style="margin-top:6px">${esc(r.bio)}</div>`);
+  const kv = [];
+  if (r.states.length) kv.push(['Licensed in', r.states.includes('ALL') ? 'All 50 states' : r.states.join(', ')]);
+  if (r.markets) kv.push(['Markets', r.markets]);
+  if (r.languages.length) kv.push(['Languages', r.languages.join(', ')]);
+  if (r.visa_experience) kv.push(['Experience', r.visa_experience]);
+  if (r.license_public) kv.push(['License', r.license_public]);
+  if (r.specialties.length) kv.push(['Focus', r.specialties.join(', ')]);
+  if (r.website) kv.push(['Website', r.website]);
+  if (kv.length) bits.push(`<dl class="kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`);
+  bits.push(`<div class="meta" style="margin-top:8px">${r.is_published ? 'Will show on Find a pro.' : 'Saved but hidden from customers.'}</div>`);
+  document.getElementById('ed-preview').innerHTML = bits.join('');
+}
+
+async function saveEditor(){
+  const err = document.getElementById('ed-err');
+  const row = readEditor();
+  const fail = m => { err.textContent = m; err.style.display = 'block'; };
+  if (!row.display_name) return fail('Add a name.');
+  if (row.website && !/^https:\/\/[^\s<>"]+$/i.test(row.website)) return fail('The website needs to start with https://');
+  const btn = document.getElementById('ed-save'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    let res;
+    if (editing.existing) res = await sb.from('pro_profiles').update(row).eq('id', editing.existing.id).select('id');
+    else res = await sb.from('pro_profiles').insert(row).select('id');
+    if (res.error) throw res.error;
+    if (row.application_id) {
+      const u = await sb.from('partner_applications').update({ status:'approved', reviewed_at:new Date().toISOString() }).eq('id', row.application_id);
+      if (u.error) throw u.error;
+    }
+    closeEditor();
+    flash(row.is_published ? 'Saved. The profile now shows on Find a pro.' : 'Saved. The profile is hidden from customers.');
+    await loadAll();
+  } catch (e) {
+    fail('Could not save: ' + (e.message || e));
+  } finally { btn.disabled = false; btn.textContent = 'Save profile'; }
+}
+
+async function setAppStatus(id, status){
+  const { error } = await sb.from('partner_applications').update({ status, reviewed_at: status === 'new' ? null : new Date().toISOString() }).eq('id', id);
+  if (error) return flash('Could not update: ' + error.message);
+  flash(status === 'declined' ? 'Marked as declined. Nothing was sent to them.' : 'Moved back to New.');
+  await loadAll();
+}
+async function saveNotes(id){
+  const el = document.querySelector(`[data-notes="${id}"]`);
+  const { error } = await sb.from('partner_applications').update({ notes_internal: el.value }).eq('id', id);
+  flash(error ? 'Could not save notes: ' + error.message : 'Notes saved. Only you can see them.');
+  if (!error) { const a = apps.find(x => x.id === id); if (a) a.notes_internal = el.value; }
+}
+async function togglePublish(p){
+  const { error } = await sb.from('pro_profiles').update({ is_published: !p.is_published }).eq('id', p.id);
+  if (error) return flash('Could not update: ' + error.message);
+  flash(p.is_published ? 'Hidden from Find a pro.' : 'Now showing on Find a pro.');
+  await loadAll();
+}
+
+function renderApps(){
+  const rows = apps.filter(a => !appFilter || (a.status || 'new') === appFilter);
+  const box = document.getElementById('apps');
+  if (!rows.length) { box.innerHTML = `<div class="empty">${apps.length ? 'No applications in this list.' : 'No applications yet. They appear here when a lender, agent or CPA applies on lanvivo.com.'}</div>`; return; }
+  box.innerHTML = rows.map(a => {
+    const d = a.details || {};
+    const prof = profiles.find(p => p.application_id === a.id);
+    const st = a.status || 'new';
+    const kv = Object.keys(d).filter(k => !SKIP_DETAIL.has(k) && d[k] && !(Array.isArray(d[k]) && !d[k].length))
+      .map(k => `<dt>${esc(DETAIL_LABEL[k] || k)}</dt><dd>${esc(Array.isArray(d[k]) ? d[k].join(', ') : d[k])}</dd>`).join('');
+    return `<div class="card">
+      <div class="card-top">
+        <div><div class="name">${esc(a.name)} <span class="pill ${esc(st)}">${esc(st)}</span>${prof ? ` <span class="pill ${prof.is_published?'live':'hidden'}">${prof.is_published?'on Find a pro':'profile hidden'}</span>` : ''}</div>
+        <div class="meta">${esc(ROLE_LABEL[a.role]||a.role)}${a.company ? ' · ' + esc(a.company) : ''} · applied ${esc(fmtDate(a.created_at))}</div></div>
+      </div>
+      <div class="priv"><b>Private · never shown to customers</b>${esc(a.email)}${a.phone ? ' · ' + esc(a.phone) : ''}</div>
+      ${kv ? `<dl class="kv">${kv}</dl>` : ''}
+      <div class="notes"><label for="n-${esc(a.id)}">Your notes (private)</label><textarea id="n-${esc(a.id)}" data-notes="${esc(a.id)}" rows="2">${esc(a.notes_internal||'')}</textarea></div>
+      <div class="actions">
+        ${prof ? `<button class="btn primary" data-edit-prof="${esc(prof.id)}">Edit public profile</button>` : `<button class="btn primary" data-approve="${esc(a.id)}">Approve and set up profile</button>`}
+        ${st !== 'declined' ? `<button class="btn danger" data-decline="${esc(a.id)}">Decline</button>` : `<button class="btn" data-reopen="${esc(a.id)}">Move back to New</button>`}
+        <button class="btn" data-save-notes="${esc(a.id)}">Save notes</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderProfiles(){
+  const box = document.getElementById('profiles');
+  if (!profiles.length) { box.innerHTML = '<div class="empty">No public profiles yet. Approve an application to create one.</div>'; return; }
+  box.innerHTML = profiles.map(p => `<div class="card"><div class="card-top">
+      <div><div class="name">${esc(p.display_name)} <span class="pill ${p.is_published?'live':'hidden'}">${p.is_published?'on Find a pro':'hidden'}</span></div>
+      <div class="meta">${esc(ROLE_LABEL[p.role]||p.role)}${p.company?' · '+esc(p.company):''}${p.published_at?' · first shown '+esc(fmtDate(p.published_at)):''}</div></div>
+      <div class="actions" style="margin-top:0"><button class="btn" data-edit-prof="${esc(p.id)}">Edit</button>
+      <button class="btn" data-toggle-prof="${esc(p.id)}">${p.is_published?'Hide':'Show'}</button></div>
+    </div></div>`).join('');
+}
+
+function renderLeads(){
+  const box = document.getElementById('leads');
+  const rows = leads.filter(l => l.category === 'intro' || l.category === 'shortlist');
+  if (!rows.length) { box.innerHTML = '<div class="empty">No requests yet.</div>'; return; }
+  box.innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>From</th><th>Wants</th><th>Note</th></tr></thead><tbody>' +
+    rows.map(l => {
+      let n = {}; try { n = JSON.parse(l.note || '{}'); } catch(_) {}
+      const wants = l.category === 'intro' ? 'Intro to ' + (n.pro_name || 'a pro') : 'Shortlist: ' + list(n.pros).join(', ') + (list(n.languages).length ? ' (' + list(n.languages).join(', ') + ')' : '');
+      return `<tr><td>${esc(fmtDate(l.created_at))}</td><td>${l.category === 'intro' ? 'Intro' : 'Shortlist'}</td><td>${esc(l.name||'')}<br><span class="meta">${esc(l.email)}${l.phone?' · '+esc(l.phone):''}</span></td><td>${esc(wants)}</td><td>${esc(n.message||'')}</td></tr>`;
+    }).join('') + '</tbody></table></div>';
+}
+
+function renderAll(){ renderApps(); renderProfiles(); renderLeads(); }
+
+async function loadAll(){
+  const [a, p, l] = await Promise.all([
+    sb.from('partner_applications').select('*').order('created_at', { ascending:false }),
+    sb.from('pro_profiles').select('*').order('sort_order', { ascending:true }).order('created_at', { ascending:true }),
+    sb.from('partner_leads').select('*').in('category', ['intro','shortlist']).order('created_at', { ascending:false }).limit(100),
+  ]);
+  const e = a.error || p.error || l.error;
+  if (e) { flash('Could not load: ' + e.message); }
+  apps = a.data || []; profiles = p.data || []; leads = l.data || [];
+  renderAll();
+}
+
+async function enter(){
+  document.getElementById('gate').classList.add('hide');
+  document.getElementById('shell').classList.add('on');
+  const { data: isAdmin, error } = await sb.rpc('is_admin');
+  if (error || !isAdmin) { document.getElementById('denied').hidden = false; document.getElementById('main').hidden = true; return; }
+  document.getElementById('denied').hidden = true; document.getElementById('main').hidden = false;
+  await loadAll();
+}
+
+async function gateSignIn(){
+  const btn = document.getElementById('g-btn'), errEl = document.getElementById('gate-err');
+  const email = document.getElementById('g-email').value.trim(), pw = document.getElementById('g-pw').value;
+  errEl.style.display = 'none';
+  if (!email || !pw) { errEl.textContent = 'Enter your email and password.'; errEl.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = 'Signing in...';
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+    if (error) throw error;
+    await enter();
+  } catch (e) { errEl.textContent = e.message || 'Sign in failed.'; errEl.style.display = 'block'; }
+  finally { btn.disabled = false; btn.textContent = 'Sign in'; }
+}
+
+document.getElementById('g-btn').addEventListener('click', gateSignIn);
+document.getElementById('g-pw').addEventListener('keydown', e => { if (e.key === 'Enter') gateSignIn(); });
+document.getElementById('refresh-btn').addEventListener('click', loadAll);
+document.getElementById('signout-btn').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  document.getElementById('shell').classList.remove('on'); document.getElementById('gate').classList.remove('hide');
+  document.getElementById('g-pw').value = '';
+});
+document.getElementById('app-tabs').addEventListener('click', e => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  appFilter = t.dataset.f;
+  document.querySelectorAll('#app-tabs .tab').forEach(x => x.setAttribute('aria-pressed', x === t ? 'true' : 'false'));
+  renderApps();
+});
+document.getElementById('shell').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.approve) { const a = apps.find(x => x.id === b.dataset.approve); if (a) openEditor(draftFromApp(a), null); }
+  else if (b.dataset.editProf) { const p = profiles.find(x => x.id === b.dataset.editProf); if (p) openEditor({ ...p }, p); }
+  else if (b.dataset.toggleProf) { const p = profiles.find(x => x.id === b.dataset.toggleProf); if (p) togglePublish(p); }
+  else if (b.dataset.decline) setAppStatus(b.dataset.decline, 'declined');
+  else if (b.dataset.reopen) setAppStatus(b.dataset.reopen, 'new');
+  else if (b.dataset.saveNotes) saveNotes(b.dataset.saveNotes);
+});
+document.getElementById('ed-cancel').addEventListener('click', closeEditor);
+document.getElementById('ed-save').addEventListener('click', saveEditor);
+document.getElementById('ed-publish').addEventListener('change', renderPreview);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && editing) closeEditor(); });
+
+window.LVAdminPros = { draftFromApp, parseStates, readEditor, openEditor, loadAll, saveEditor };
+
+(async function(){
+  try { const { data:{ session } } = await sb.auth.getSession(); if (session) await enter(); } catch(e) {}
+})();
+</script>
+</body>
+</html>

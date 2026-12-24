@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find a pro · Lenders, agents and CPAs for immigrant buyers · Lanvivo</title>
+<meta name="description" content="Browse lenders, agents and CPAs approved by Lanvivo who work with immigrant and visa-holder home buyers. Filter by state and language, and ask for an introduction.">
+<link rel="canonical" href="https://lanvivo.com/pros.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lanvivo.com/pros.html">
+<meta property="og:site_name" content="Lanvivo">
+<meta property="og:title" content="Find a pro · Lanvivo">
+<meta property="og:description" content="Lenders, agents and CPAs approved by Lanvivo who work with immigrant and visa-holder home buyers.">
+<meta property="og:image" content="https://lanvivo.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lv-pages.css">
+<style>
+.pr-hero { padding: 132px 5vw 56px; position: relative; overflow: hidden; }
+.pr-hero::before { content: ''; position: absolute; width: 560px; height: 560px; border-radius: 50%; background: var(--deep); opacity: .45; top: -240px; right: -200px; pointer-events: none; }
+.top-rule { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+.pr-inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+.section-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.pr-h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.4rem, 4.6vw, 3.8rem); line-height: 1.06; color: var(--white); }
+.pr-h1 em { font-style: italic; color: var(--gl); }
+.pr-sub { font-size: 15px; line-height: 1.75; color: var(--slate); max-width: 640px; margin-top: 16px; }
+.pr-sub a { color: var(--gl); border-bottom: 1px solid rgba(240,208,128,.35); }
+
+.pr-main { background: var(--off); color: var(--ink); padding: 40px 5vw 96px; min-height: 50vh; }
+.pr-wrap { max-width: 1080px; margin: 0 auto; }
+.pr-sample { background: #FFF6E0; border: 1px solid #E8C77A; color: #6B4A08; font-size: 13px; line-height: 1.6; padding: 12px 16px; border-radius: 3px; margin-bottom: 18px; }
+.pr-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; background: var(--white); padding: 16px 18px; border-top: 3px solid var(--gold); box-shadow: 0 10px 40px rgba(10,14,26,0.05); margin-bottom: 22px; }
+.pr-roles { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 320px; }
+.pr-chip { background: var(--white); border: 1px solid var(--rule); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 9px 14px; border-radius: 20px; cursor: pointer; }
+.pr-chip:hover { border-color: rgba(200,148,42,.6); }
+.pr-chip[aria-pressed="true"] { background: var(--mid); border-color: var(--mid); color: var(--cream); }
+.pr-sel { display: flex; flex-direction: column; gap: 5px; font-size: 10px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+.pr-sel select { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); padding: 9px 12px; border: 1px solid var(--rule); border-radius: 3px; background: var(--white); min-width: 170px; letter-spacing: 0; text-transform: none; }
+.pr-count { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.pr-card { background: var(--white); border: 1px solid var(--rule); border-radius: 3px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; }
+.pr-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.pr-role { font-size: 9.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+.pr-tag-sample { font-size: 9px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; background: #FFF6E0; color: #8A5E0A; padding: 3px 7px; border-radius: 10px; white-space: nowrap; }
+.pr-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.15; color: var(--ink); }
+.pr-company { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pr-headline { font-size: 13.5px; line-height: 1.6; color: #3E4156; }
+.pr-facts { display: grid; grid-template-columns: 96px 1fr; gap: 5px 10px; font-size: 12.5px; line-height: 1.45; }
+.pr-facts dt { color: var(--muted); }
+.pr-facts dd { color: var(--ink); }
+.pr-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.pr-tag { font-size: 11.5px; background: #F4F1EA; color: #3E4156; padding: 4px 9px; border-radius: 12px; }
+.pr-card-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+.pr-web { font-size: 12.5px; color: var(--deep); border-bottom: 1px solid rgba(26,42,94,.3); }
+.pr-intro-btn { background: var(--gold); color: var(--mid); border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 3px; cursor: pointer; }
+.pr-intro-btn:hover { opacity: .9; }
+.pr-empty { background: var(--white); border-top: 3px solid var(--gold); padding: 34px 32px; text-align: left; }
+.pr-empty h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.pr-empty p { font-size: 14px; line-height: 1.7; color: #4A4D60; max-width: 620px; margin-bottom: 18px; }
+.pr-empty .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-dark { display: inline-flex; align-items: center; background: var(--mid); color: var(--cream); font-size: 13px; font-weight: 500; padding: 12px 22px; border-radius: 3px; }
+.btn-line { display: inline-flex; align-items: center; color: var(--ink); font-size: 13px; font-weight: 500; padding: 11px 22px; border-radius: 3px; border: 1px solid var(--rule); }
+.pr-note { max-width: 1080px; margin: 26px auto 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.pr-note a { color: var(--deep); border-bottom: 1px solid rgba(26,42,94,.3); }
+.pr-join { max-width: 1080px; margin: 22px auto 0; padding: 22px 24px; background: var(--mid); color: var(--cream); border-left: 3px solid var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pr-join p { font-size: 14px; color: var(--slate); line-height: 1.6; max-width: 560px; }
+.pr-join strong { color: var(--cream); font-weight: 500; }
+
+/* intro modal */
+.pr-modal-bg { position: fixed; inset: 0; background: rgba(10,14,26,.6); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 300; }
+.pr-modal-bg.open { display: flex; }
+.pr-modal { background: var(--white); color: var(--ink); width: 100%; max-width: 520px; max-height: calc(100vh - 36px); overflow-y: auto; border-top: 3px solid var(--gold); border-radius: 3px; padding: 28px 28px 24px; position: relative; }
+.pr-modal-x { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 26px; color: var(--muted); cursor: pointer; line-height: 1; }
+.pr-modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.2; margin-bottom: 6px; padding-right: 24px; }
+.pr-modal .pr-m-sub { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.pr-field { display: flex; flex-direction: column; gap: 6px; font-size: 10px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; color: #4A5070; margin-bottom: 12px; }
+.pr-field input, .pr-field textarea { font-family: 'DM Sans', sans-serif; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); background: #FAF8F4; border: 1px solid var(--rule); border-radius: 3px; padding: 11px 12px; }
+.pr-field input:focus, .pr-field textarea:focus { outline: none; border-color: var(--gold); }
+.pr-field .opt { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 300; }
+.pr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pr-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.55; color: #4A4D60; margin: 4px 0 14px; }
+.pr-consent input { margin-top: 3px; flex-shrink: 0; }
+.pr-consent a { color: var(--deep); border-bottom: 1px solid rgba(26,42,94,.3); }
+.pr-err { background: #FDECEA; color: #8B2020; font-size: 12.5px; padding: 9px 12px; border-radius: 3px; margin-bottom: 12px; }
+.pr-m-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.pr-cancel { background: none; border: 1px solid var(--rule); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 10px 16px; border-radius: 3px; cursor: pointer; }
+.pr-done { font-size: 14px; line-height: 1.7; color: #3E4156; }
+.req { color: var(--gold); margin-left: 2px; }
+@media (max-width: 640px) {
+  .pr-hero { padding: 108px 5vw 40px; }
+  .pr-filters { padding: 14px; }
+  .pr-sel { flex: 1 1 140px; } .pr-sel select { min-width: 0; width: 100%; }
+  .pr-grid { grid-template-columns: 1fr; }
+  .pr-row { grid-template-columns: 1fr; gap: 0; }
+  .pr-modal { padding: 24px 18px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="coin-mark">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17" cy="17" r="15.5" stroke="#C8942A" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="12.1" stroke="#C8942A" stroke-width="0.6" stroke-opacity="0.3"/>
+        <circle cx="17" cy="1.8"  r="1.8" fill="#C8942A"/>
+        <circle cx="17" cy="32.2" r="1.8" fill="#C8942A"/>
+        <circle cx="1.8"  cy="17" r="1.8" fill="#C8942A"/>
+        <circle cx="32.2" cy="17" r="1.8" fill="#C8942A"/>
+      </svg>
+      <span class="coin-l">L</span>
+    </div>
+    <div class="wordmark">lan<span>vivo</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="start.html">Start here</a>
+    <a href="/#features">Features</a>
+    <a href="pros.html" aria-current="page">Find a pro</a>
+    <a href="faq.html">FAQ</a>
+  </div>
+  <div class="nav-cta-group">
+    <a href="portal.html?tab=signin" class="nav-signin">Sign in</a>
+    <a href="portal.html?tab=signup" class="nav-cta">Get started free</a>
+  </div>
+  <button class="nav-mobile-btn" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer">
+  <a href="start.html">Start here</a>
+  <a href="/#features">Features</a>
+  <a href="pros.html">Find a pro</a>
+  <a href="faq.html">FAQ</a>
+  <a href="portal.html?tab=signin">Sign in</a>
+  <a href="portal.html?tab=signup" class="nav-drawer-cta">Get started free →</a>
+</div>
+
+<section class="pr-hero">
+  <div class="top-rule"></div>
+  <div class="pr-inner">
+    <div class="section-eyebrow">Find a pro</div>
+    <h1 class="pr-h1">Pros who work with<br><em>buyers like you.</em></h1>
+    <p class="pr-sub">Lenders, agents and CPAs who applied to Lanvivo and were approved by us before being listed. Ask for an introduction and we'll pass your note on. It's free for you. Pros pay Lanvivo a flat fee to be listed, never per referral. <a href="faq.html#how-we-make-money">How Lanvivo makes money</a></p>
+  </div>
+</section>
+
+<section class="pr-main">
+  <div class="pr-wrap">
+    <div class="pr-sample" id="pr-sample" hidden>Preview only: these are sample profiles to show the layout. They aren't real pros, and they never show on lanvivo.com.</div>
+
+    <div class="pr-filters" id="pr-filters" hidden>
+      <div class="pr-roles" role="group" aria-label="Type of pro">
+        <button type="button" class="pr-chip" data-role="" aria-pressed="true">All</button>
+        <button type="button" class="pr-chip" data-role="lender" aria-pressed="false">Lenders</button>
+        <button type="button" class="pr-chip" data-role="agent" aria-pressed="false">Agents</button>
+        <button type="button" class="pr-chip" data-role="cpa" aria-pressed="false">CPAs</button>
+      </div>
+      <label class="pr-sel">State<select id="pr-state"><option value="">Any state</option></select></label>
+      <label class="pr-sel">Language<select id="pr-lang"><option value="">Any language</option></select></label>
+    </div>
+
+    <p class="pr-count" id="pr-count" aria-live="polite"></p>
+    <div class="pr-grid" id="pr-grid"><p class="pr-count">Loading…</p></div>
+
+    <div class="pr-empty" id="pr-empty" hidden>
+      <h2>We're reviewing our first pros now.</h2>
+      <p>No lenders, agents or CPAs are listed yet. Ask for a shortlist on Start here and we'll email you names as soon as we've approved pros who fit what you need.</p>
+      <div class="btn-row">
+        <a href="start.html#shortlist" class="btn-dark">Get your roadmap and shortlist →</a>
+      </div>
+    </div>
+
+    <div class="pr-empty" id="pr-nomatch" hidden>
+      <h2>No pros match those filters yet.</h2>
+      <p>Try another state or language, or ask for a shortlist and we'll look for someone who fits.</p>
+      <div class="btn-row">
+        <button type="button" class="btn-line" id="pr-clear" style="background:none;cursor:pointer;font-family:inherit">Clear filters</button>
+        <a href="start.html#shortlist" class="btn-dark">Ask for a shortlist →</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="pr-note">Lanvivo isn't a brokerage, lender or tax firm, and listing here isn't a recommendation for your situation. Check a pro's license yourself before you hire them, for example on <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> for lenders or your state's real estate commission for agents.</p>
+
+  <div class="pr-join">
+    <p><strong>Are you a lender, agent or CPA?</strong> If you work with immigrant and visa-holder buyers, apply to be listed.</p>
+    <a href="/#professionals" class="btn-gold">Apply to be listed →</a>
+  </div>
+</section>
+
+<div class="pr-modal-bg" id="pr-modal" aria-hidden="true">
+  <div class="pr-modal" role="dialog" aria-modal="true" aria-labelledby="pr-m-title">
+    <button type="button" class="pr-modal-x" id="pr-modal-x" aria-label="Close">×</button>
+    <div id="pr-modal-body"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="coin-mark" style="width:28px;height:28px">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17" cy="17" r="15.5" stroke="#C8942A" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="12.1" stroke="#C8942A" stroke-width="0.6" stroke-opacity="0.3"/>
+        <circle cx="17" cy="1.8"  r="1.8" fill="#C8942A"/>
+        <circle cx="17" cy="32.2" r="1.8" fill="#C8942A"/>
+        <circle cx="1.8"  cy="17" r="1.8" fill="#C8942A"/>
+        <circle cx="32.2" cy="17" r="1.8" fill="#C8942A"/>
+      </svg>
+      <span class="coin-l" style="font-size:13px">L</span>
+    </div>
+        <div class="wordmark" style="font-size:15px">lan<span>vivo</span></div>
+      </div>
+      <div class="footer-tagline">Land that lives for you.</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">hello@lanvivo.com</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="start.html">Your buying roadmap</a>
+        <a href="pros.html">Find a pro</a>
+        <a href="portal.html?tab=signup">Open portal</a>
+        <a href="portal.html?tab=signup">Mortgage Engine</a>
+        <a href="portal.html?tab=signup">Cash Flow Analyzer</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="survey.html">Take the survey</a>
+        <a href="/#professionals">Become a partner</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Lanvivo. All rights reserved.</span>
+    <span>Built for the one who crossed borders.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="pros.js" defer></script>
+<script>
+// Mobile nav drawer toggle (same behaviour as index.html)
+(function () {
+  const t = document.getElementById('nav-toggle');
+  const d = document.getElementById('nav-drawer');
+  if (!t || !d) return;
+  t.addEventListener('click', () => {
+    const open = d.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    d.classList.remove('open'); t.setAttribute('aria-expanded', 'false');
+  }));
+})();
+</script>
+</body>
+</html>

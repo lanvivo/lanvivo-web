@@ -356,7 +356,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
   <div class="nav-links">
     <a href="start.html">Start here</a>
     <a href="#features">Features</a>
-    <a href="#professionals">Agents &amp; lenders</a>
+    <a href="pros.html">Find a pro</a>
     <a href="faq.html">FAQ</a>
   </div>
   <div class="nav-cta-group">
@@ -373,7 +373,8 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
 <div class="nav-drawer" id="nav-drawer">
   <a href="start.html">Start here</a>
   <a href="#features" onclick="closeMobileNav()">Features</a>
-  <a href="#professionals" onclick="closeMobileNav()">Agents &amp; lenders</a>
+  <a href="pros.html" onclick="closeMobileNav()">Find a pro</a>
+  <a href="#professionals" onclick="closeMobileNav()">For agents &amp; lenders</a>
   <a href="faq.html">FAQ</a>
   <a href="portal.html?tab=signin">Sign in</a>
   <a href="portal.html?tab=signup" class="nav-drawer-cta">Get started free →</a>
@@ -521,7 +522,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
     <div class="pros-content reveal">
       <div class="section-eyebrow">For agents and lenders</div>
       <h2 class="section-title">Building the network<br><em>that didn't exist yet.</em></h2>
-      <p class="section-body">We're building a network of professionals who understand visa-based buyers: DSCR lenders, ITIN-experienced loan officers, agents who speak the right language, CPAs who file ITIN returns. Buyers who ask Lanvivo for a shortlist will see listed partners. Partners pay a flat fee to be listed, never a fee per referral. If that's you, we'd like to talk.</p>
+      <p class="section-body">We're building a network of professionals who understand visa-based buyers: DSCR lenders, ITIN-experienced loan officers, agents who speak the right language, CPAs who file ITIN returns. Buyers can find approved partners on our <a href="pros.html" style="color:var(--gl);border-bottom:1px solid rgba(240,208,128,.35)">Find a pro</a> page and on the shortlists we send. Partners pay a flat fee to be listed, never a fee per referral. If that's you, we'd like to talk.</p>
       <div class="pros-roles">
         <button type="button" class="pros-role" onclick="openPartnerForm('lender')">
           <span class="pros-role-tag">Lender</span>
@@ -582,6 +583,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
       <div class="footer-col">
         <h4>Platform</h4>
         <a href="start.html">Your buying roadmap</a>
+        <a href="pros.html">Find a pro</a>
         <a href="portal.html?tab=signup">Open portal</a>
         <a href="portal.html?tab=signup">Zipcode Rater</a>
         <a href="portal.html?tab=signup">Zipcode ROI</a>
@@ -594,6 +596,7 @@ html.reveal-ready .reveal.visible { opacity: 1; transform: none; }
         <h4>Company</h4>
         <a href="faq.html">FAQ</a>
         <a href="survey.html">Take the survey</a>
+        <a href="#professionals">Apply as a pro</a>
         <a href="portal.html?tab=signin">Sign in</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Service</a>
@@ -846,6 +849,7 @@ function renderPartnerForm(def) {
     <p class="partner-form-sub">${def.sub}</p>
     <form id="partner-form" onsubmit="event.preventDefault();submitPartnerForm()">
       ${fieldsHtml}
+      <p class="pf-hint" style="margin-top:6px">If we approve you, we may show your name, company, states, markets, languages, experience and license number on Lanvivo's Find a pro page. We never show your phone number or email address there.</p>
       <div class="pf-actions">
         <button type="button" class="pf-cancel" onclick="closePartnerForm()">Cancel</button>
         <button type="submit" class="pf-submit" id="pf-submit-btn">Submit application</button>
