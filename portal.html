@@ -197,8 +197,21 @@ body.dark .onboarding-progress-bar{background:rgba(255,255,255,0.1)}
 .dashboard-welcome p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.7}
 /* Tool cards are grouped by journey stage. The outer container stacks the groups;
    each group holds its own responsive card grid. */
-.tool-grid{display:flex;flex-direction:column;gap:26px;margin-bottom:24px}
-.tool-group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 16px;margin-bottom:24px}
+.tool-group{min-width:0}
+.tool-list{display:flex;flex-direction:column;gap:6px}
+.tool-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--rule);padding:9px 12px;min-height:48px;cursor:pointer;border-radius:3px;transition:border-color .15s,background .15s;text-align:left;width:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}
+.tool-row:hover{border-color:var(--gold)}
+.tool-row.soon{cursor:default;opacity:.7}
+.tool-row.soon:hover{border-color:var(--rule)}
+.tool-row-icon{width:28px;height:28px;border-radius:5px;background:rgba(26,42,94,0.07);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.tool-row-text{flex:1;min-width:0}
+.tool-row-name{font-size:13px;font-weight:500;line-height:1.25}
+.tool-row-hint{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.tool-row-arrow{color:var(--gold);font-size:13px;flex-shrink:0}
+.tool-row-soon{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);flex-shrink:0}
+body.dark .tool-row{background:rgba(255,255,255,0.03);border-color:rgba(26,42,94,0.7);color:#F5F0E4}
+.tool-group-head{display:flex;flex-direction:column;gap:2px;margin-bottom:9px}
 .tool-group-label{font-size:10.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
 .tool-group-hint{font-size:12px;color:var(--muted)}
 .tool-group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -221,6 +234,9 @@ body.dark .onboarding-progress-bar{background:rgba(255,255,255,0.1)}
 .stat-box{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;box-shadow:0 1px 3px rgba(26,42,94,0.05)}
 .stat-box .sv{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--deep);line-height:1}
 .stat-box .sk{font-size:11px;color:var(--muted);margin-top:4px}
+.stat-box .ss{font-size:11px;color:var(--ink);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat-box .sv.good{color:#2E7D52}
+.stat-box .sv.bad{color:#C62828}
 
 /* Dashboard section headers */
 .dash-section-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;margin-top:8px}
@@ -313,6 +329,8 @@ body.dark .dash-recent-card .recent-metric-val{color:#F5F0E4}
   .dash-empty-tips{grid-template-columns:1fr;gap:8px}
   .dash-recent-card{flex-wrap:wrap;gap:10px}
   .dash-recent-card .recent-metrics{order:3;width:100%;justify-content:space-between}
+  .dash-recent-card .recent-metric{align-items:flex-start}
+  .dash-recent-card .recent-metric:last-child{align-items:flex-end}
   .dash-recent-card .recent-actions{order:2}
 }
 
@@ -529,9 +547,12 @@ body.dark .edit-banner .edit-msg{color:#F5F0E4}
 .prop-table td:last-child{padding-right:18px}
 .prop-name{font-weight:500;color:var(--ink)}
 .prop-meta{font-size:11px;color:var(--muted);margin-top:2px}
-.prop-metric-good{color:#2E7D52;font-weight:500}
-.prop-metric-bad{color:#C62828;font-weight:500}
-.prop-actions{display:flex;gap:6px;justify-content:flex-end}
+.prop-metric-good,.prop-table td.prop-metric-good{color:#2E7D52;font-weight:500}
+.prop-metric-bad,.prop-table td.prop-metric-bad{color:#C62828;font-weight:500}
+.prop-actions{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.prop-delete-link{background:transparent;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;margin-left:14px;padding:6px 2px}
+.prop-delete-link:hover{color:#C62828}
+.prop-table th .info-tip{margin-left:4px}
 .prop-action-btn{background:transparent;border:1px solid var(--rule);padding:6px 10px;border-radius:3px;font-size:11px;color:var(--ink);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
 .prop-action-btn:hover{background:var(--bg);border-color:var(--gold)}
 .prop-action-btn.danger:hover{border-color:#C62828;color:#C62828}
@@ -952,7 +973,9 @@ body.dark .mob-nav-signout:hover{color:#C8D4E8}
   .main-content{padding:20px 16px}
   #theme-label{display:none}
   .tool-layout,.analyzer-grid{grid-template-columns:1fr;height:auto}
-  .stats-row{grid-template-columns:1fr 1fr}
+  .stats-row{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat-box{padding:14px 14px}
+  .stat-box .sv{font-size:1.45rem}
   .plan-compare{grid-template-columns:1fr}
 }
 /* ── Touch-target & overflow hardening for phones ──────────────── */
@@ -980,6 +1003,9 @@ body.dark .mob-nav-signout:hover{color:#C8D4E8}
 }
 @media(max-width:480px){
   .stats-row{grid-template-columns:1fr}
+  .stat-box{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:12px 14px}
+  .stat-box .sv{grid-row:span 2;min-width:84px}
+  .stat-box .sk,.stat-box .ss{margin-top:0}
   .perf-summary-row{grid-template-columns:1fr 1fr}
   .perf-form-grid{grid-template-columns:1fr}
   .main-content{padding:14px 12px}
@@ -1635,9 +1661,9 @@ body.dark .header-badge{background:rgba(200,148,42,0.15);border-color:rgba(200,1
 
         <!-- Personalized stats (shown when user has saved properties) -->
         <div class="stats-row" id="dash-stats" style="display:none">
-          <div class="stat-box"><div class="sv" id="stat-saved">0</div><div class="sk">Saved properties</div></div>
-          <div class="stat-box"><div class="sv" id="stat-cash-in">$0</div><div class="sk">Total cash invested (modeled)</div></div>
-          <div class="stat-box"><div class="sv" id="stat-best-return">—</div><div class="sk">Best 15-yr return on a saved deal</div></div>
+          <div class="stat-box"><div class="sv" id="stat-positive">0</div><div class="sk" id="stat-positive-label">Saved deals that make money each month <i class="info-tip">?<span class="tip-text">A deal makes money when the rent covers the mortgage, taxes, insurance and other costs, with something left over every month.</span></i></div></div>
+          <div class="stat-box"><div class="sv" id="stat-best-cf">—</div><div class="sk">Best monthly cash flow</div><div class="ss" id="stat-best-cf-name"></div></div>
+          <div class="stat-box"><div class="sv" id="stat-best-return">—</div><div class="sk" id="stat-best-return-label">Best 15-year return on a deal that makes money <i class="info-tip">?<span class="tip-text">What you would gain over 15 years from rent, paying down the loan and the home's value going up, after your costs.</span></i></div><div class="ss" id="stat-best-return-name"></div></div>
         </div>
 
         <!-- Recent Properties strip -->
@@ -1652,11 +1678,12 @@ body.dark .header-badge{background:rgba(200,148,42,0.15);border-color:rgba(200,1
         <!-- Contextual partner CTA (auto-shows based on user activity) -->
         <div id="dash-cta"></div>
 
-        <!-- Direct path to a specialist, for users who don't want to start with the tools -->
+        <!-- Direct path to a specialist, for users who don't want to start with the tools.
+             On the populated dashboard it is merged into the help card above (dash-cta). -->
         <div id="dash-specialist"></div>
 
-        <!-- Tool grid -->
-        <div class="dash-section-header" style="margin-top:8px"><h3>Tools</h3></div>
+        <!-- Compact tool list (the sidebar holds the same tools; this is the phone-friendly index) -->
+        <div class="dash-section-header" style="margin-top:8px"><h3>All tools</h3></div>
         <div class="tool-grid" id="tool-grid">
           <!-- rendered by JS -->
         </div>
@@ -3291,7 +3318,15 @@ const CTA_DEFS = [
     },
     label: 'Loan Specialist',
     title: 'Need a DSCR or ITIN lender?',
-    body: 'Your saved property qualifies for DSCR financing. We can connect you with lenders experienced with foreign nationals, ITIN holders, and visa-holder borrowers.',
+    body: () => {
+      const q = loadSavedProperties()
+        .filter(p => p.metrics.mortgage > 0 && p.metrics.dscr >= 1.0)
+        .sort((a, b) => b.metrics.dscr - a.metrics.dscr)[0];
+      const lead = q
+        ? `${escapeHTML(q.name)} brings in ${q.metrics.dscr.toFixed(2)}x its loan payment in rent. DSCR lenders look for at least 1.0x.`
+        : 'DSCR lenders qualify you on the rent a property brings in, not your US income.';
+      return `${lead} We can connect you with lenders experienced with foreign nationals, ITIN holders, and visa-holder borrowers.`;
+    },
     btn: 'Connect with a lender →',
     formIntro: 'Tell us a bit about what you\'re looking for. We\'ll personally connect you with a vetted DSCR or ITIN lender, usually within 1 business day.',
     contextBuilder: () => {
@@ -3384,6 +3419,37 @@ function dismissCTA(ctaId) {
 }
 
 // Renders a CTA card into a target element. Returns true if a CTA was rendered, false if none.
+// A CTA body can be a string or a function that builds it from the user's saved deals.
+function ctaBody(cta) { return typeof cta.body === 'function' ? cta.body() : cta.body; }
+
+// Populated dashboard: one help card. The contextual partner CTA leads, and the specialist
+// session sits beside it as the second option, instead of two cards stacked one after another.
+function renderDashboardHelp() {
+  const target = document.getElementById('dash-cta');
+  const specEl = document.getElementById('dash-specialist');
+  if (!target) return;
+  const cta = getActiveCTA([]);
+  if (!cta) { target.innerHTML = ''; target.style.display = 'none'; renderDashboardSpecialist(); return; }
+  if (specEl) specEl.innerHTML = '';
+  const dismissed = JSON.parse(localStorage.getItem('lv_cta_dismissed') || '[]');
+  const showSpec = !dismissed.includes('specialist-session');
+  target.style.display = '';
+  target.innerHTML = `
+    <div class="cta-card">
+      <div class="cta-card-content">
+        <div class="cta-card-label">${cta.label}</div>
+        <h4>${cta.title}</h4>
+        <p>${ctaBody(cta)}</p>
+        ${showSpec ? `<p style="margin-top:8px">Not sure yet? <button onclick="openSpecialistBooking('dashboard',{})" style="background:none;border:none;padding:0;font:inherit;color:var(--gold);text-decoration:underline;text-underline-offset:2px;cursor:pointer">Talk it through with a specialist</button> (${LV_CAL_MINS} min, ${LV_CAL_PRICE}).</p>` : ''}
+      </div>
+      <div class="cta-card-action">
+        <button class="btn-cta" onclick="_trackPartnerCta('click','dash-cta','${cta.id}');openLeadModal('${cta.id}')">${cta.btn}</button>
+      </div>
+    </div>`;
+  _trackPartnerCta('impression', 'dash-cta', cta.id);
+  if (showSpec) _trackSpecialistCta('impression', 'dashboard', { surface: 'inline' });
+}
+
 function renderCtaCard(targetId, excludeCategories) {
   const target = document.getElementById(targetId);
   if (!target) return false;
@@ -3395,7 +3461,7 @@ function renderCtaCard(targetId, excludeCategories) {
       <div class="cta-card-content">
         <div class="cta-card-label">${cta.label}</div>
         <h4>${cta.title}</h4>
-        <p>${cta.body}</p>
+        <p>${ctaBody(cta)}</p>
       </div>
       <div class="cta-card-action">
         <button class="btn-cta" onclick="_trackPartnerCta('click','${targetId}','${cta.id}');openLeadModal('${cta.id}')">${cta.btn}</button>
@@ -3422,7 +3488,7 @@ function renderCtaInline(targetId, ctaId) {
   if (!cta || !cta.triggerFn()) { target.innerHTML = ''; return; }
   target.innerHTML = `
     <div class="cta-inline">
-      <div class="cta-inline-text"><strong>${cta.title}</strong> ${cta.body.split('.')[0]}.</div>
+      <div class="cta-inline-text"><strong>${cta.title}</strong> ${ctaBody(cta).split('. ')[0].replace(/\.$/, '')}.</div>
       <button class="btn-cta-sm" onclick="openLeadModal('${cta.id}')">${cta.btn}</button>
     </div>`;
 }
@@ -3539,13 +3605,24 @@ function renderDashboard() {
       : `You've saved ${n} properties. Pick up where you left off, or compare them side-by-side.`;
   }
 
-  // Personalized stats
-  const totalCashIn = list.reduce((sum, p) => sum + (p.metrics.totalCashIn || 0), 0);
-  const best = list.reduce((acc, p) => (p.metrics.totalReturn15 > acc.metrics.totalReturn15) ? p : acc, list[0]);
+  // Personalized stats, framed around the question a first-time buyer asks: do my deals make money?
+  const positive = list.filter(p => (p.metrics.cashflow || 0) > 0);
+  const bestCf = list.reduce((acc, p) => (p.metrics.cashflow > acc.metrics.cashflow) ? p : acc, list[0]);
+  const pool = positive.length ? positive : list;
+  const best = pool.reduce((acc, p) => (p.metrics.totalReturn15 > acc.metrics.totalReturn15) ? p : acc, pool[0]);
 
-  document.getElementById('stat-saved').textContent = list.length;
-  document.getElementById('stat-cash-in').textContent = fmt(totalCashIn);
+  const posEl = document.getElementById('stat-positive');
+  posEl.textContent = `${positive.length} of ${list.length}`;
+  const cfEl = document.getElementById('stat-best-cf');
+  cfEl.textContent = `${fmt(bestCf.metrics.cashflow)}/mo`;
+  cfEl.className = 'sv ' + (bestCf.metrics.cashflow >= 0 ? 'good' : 'bad');
+  document.getElementById('stat-best-cf-name').textContent = bestCf.name;
   document.getElementById('stat-best-return').textContent = fmt0(best.metrics.totalReturn15);
+  document.getElementById('stat-best-return-name').textContent = best.name;
+  if (!positive.length) {
+    const lbl = document.getElementById('stat-best-return-label');
+    if (lbl && lbl.firstChild) lbl.firstChild.textContent = 'Best 15-year return (none of your deals make money monthly yet) ';
+  }
 
   // Recent properties, show top 3 most recently saved
   const recent = list.slice(0, 3);
@@ -3577,9 +3654,8 @@ function renderDashboard() {
       </div>`;
   }).join('');
 
-  // Surface the highest-priority contextual CTA on the dashboard
-  renderCtaCard('dash-cta', []);
-  renderDashboardSpecialist();
+  // One help card: contextual partner CTA with the specialist session as the second option
+  renderDashboardHelp();
 
   // Onboarding checklist (rendered last so it has access to loaded properties)
   renderOnboardingChecklist();
@@ -3611,17 +3687,30 @@ function renderToolGrid() {
     ]},
   ];
 
-  const card = t => `
-    <div class="tool-card" onclick="${t.id === '__specialist'
-        ? `openSpecialistBooking('dashboard_grid',{})`
-        : `navigateTo('${t.id}',null)`}">
-      <div class="tool-card-icon">${t.icon}</div>
-      <h3>${t.name}</h3>
-      <p>${t.desc}</p>
-      <div class="tool-card-meta">
-        ${t.comingSoon ? `<span class="tool-lock-msg">Coming soon</span>` : `<span class="tool-arrow">→</span>`}
-      </div>
-    </div>`;
+  // Short one-line hints; the full description stays as the row's hover title.
+  const HINTS = {
+    mortgage: 'Loans you qualify for, by visa status',
+    market: 'Score a neighborhood for renting out',
+    roi: 'Quick return estimate for a zip code',
+    propanalysis: 'Comps, rent and price for an address',
+    cashflow: 'Monthly profit and 15-year return',
+    properties: 'Your saved deals, compare and reports',
+    withholding: 'The 30% rent tax for non-citizens',
+    __specialist: `${LV_CAL_MINS}-minute call, ${LV_CAL_PRICE}`,
+    gpt: 'AI answers for immigrant buyers',
+  };
+  const row = t => `
+    <button type="button" class="tool-row${t.comingSoon ? ' soon' : ''}" title="${t.desc.replace(/"/g,'&quot;')}"
+      ${t.comingSoon ? `onclick="navigateTo('${t.id}',null)"` : t.id === '__specialist'
+        ? `onclick="openSpecialistBooking('dashboard_grid',{})"`
+        : `onclick="navigateTo('${t.id}',null)"`}>
+      <span class="tool-row-icon">${t.icon}</span>
+      <span class="tool-row-text">
+        <span class="tool-row-name" style="display:block">${t.name}</span>
+        <span class="tool-row-hint" style="display:block">${HINTS[t.id] || ''}</span>
+      </span>
+      ${t.comingSoon ? `<span class="tool-row-soon">Soon</span>` : `<span class="tool-row-arrow">→</span>`}
+    </button>`;
 
   document.getElementById('tool-grid').innerHTML = groups.map(g => `
     <div class="tool-group">
@@ -3629,10 +3718,10 @@ function renderToolGrid() {
         <span class="tool-group-label">${g.label}</span>
         <span class="tool-group-hint">${g.hint}</span>
       </div>
-      <div class="tool-group-grid">${g.tools.map(card).join('')}</div>
+      <div class="tool-list">${g.tools.map(row).join('')}</div>
     </div>`).join('');
   // The specialist tile sits in the tool grid; count it as seen whenever the grid renders.
-  if (document.querySelector('.tool-card[onclick*="dashboard_grid"]')) {
+  if (document.querySelector('.tool-row[onclick*="dashboard_grid"]')) {
     _trackSpecialistCta('impression', 'dashboard_grid', { surface: 'card' });
   }
 }
@@ -5273,7 +5362,15 @@ function flashButton(btn, text) {
   setTimeout(()=>{ btn.textContent = orig; btn.style.opacity = '1'; }, 1400);
 }
 
+// Guards against a double click saving the same deal twice (three identical rows were saved
+// within two seconds on Nov 5).
+let _lvSaving = false;
 async function saveCurrentProperty(evt) {
+  if (_lvSaving) return;
+  _lvSaving = true;
+  try { await _saveCurrentPropertyInner(evt); } finally { _lvSaving = false; }
+}
+async function _saveCurrentPropertyInner(evt) {
   const s = snapshotCurrentForm();
   if (!(s.price > 0) || !(s.rent > 0)) {
     alert('Please enter at least a purchase price and monthly rent before saving.');
@@ -5340,6 +5437,11 @@ async function updateSavedProperty(evt) {
 // Save current form as a brand-new entry, even though we're currently editing another.
 // Useful for forking: "same property at my offer price" vs "asking price".
 async function saveAsNewProperty(evt) {
+  if (_lvSaving) return;
+  _lvSaving = true;
+  try { await _saveAsNewPropertyInner(evt); } finally { _lvSaving = false; }
+}
+async function _saveAsNewPropertyInner(evt) {
   const s = snapshotCurrentForm();
   if (!(s.price > 0) || !(s.rent > 0)) {
     alert('Please enter at least a purchase price and monthly rent before saving.');
@@ -5732,7 +5834,7 @@ function renderPropertiesList() {
             <button class="prop-action-btn" onclick="loadPropertyIntoAnalyzer('${p.id}')">Open</button>
             <button class="prop-action-btn" onclick="openPropertyReport('${p.id}')">Report</button>
             <button class="prop-action-btn bought" onclick="confirmMarkPurchased('${p.id}')">I bought this</button>
-            <button class="prop-action-btn danger" onclick="deleteProperty('${p.id}')">Delete</button>
+            <button class="prop-delete-link" onclick="deleteProperty('${p.id}')">Delete</button>
           </div>
         </td>
       </tr>`;
@@ -5759,7 +5861,7 @@ function renderPropertiesList() {
             <button class="prop-action-btn" onclick="openPropertyReport('${p.id}')">Report</button>
             <button class="prop-action-btn perf" onclick="openPerformancePage('${p.id}')">Track performance</button>
             <button class="prop-action-btn mgmt" onclick="openManagementModal('${p.id}')">Find a manager →</button>
-            <button class="prop-action-btn danger" onclick="deleteProperty('${p.id}')">Delete</button>
+            <button class="prop-delete-link" onclick="deleteProperty('${p.id}')">Delete</button>
           </div>
         </td>
       </tr>`;
@@ -5775,7 +5877,7 @@ function renderPropertiesList() {
       <div style="overflow-x:auto">
       <table class="prop-table">
         <thead><tr>
-          <th></th><th>Property</th><th>Monthly CF</th><th>CoC return</th><th>DSCR</th><th>15-yr return</th><th></th>
+          <th></th><th>Property</th><th>Monthly CF<i class="info-tip">?<span class="tip-text">What's left from the rent each month after the mortgage, taxes, insurance and other costs.</span></i></th><th>CoC return<i class="info-tip">?<span class="tip-text">Cash-on-cash return: your yearly cash flow divided by the cash you put in (down payment and closing costs).</span></i></th><th>DSCR<i class="info-tip">?<span class="tip-text">Debt service coverage ratio: rent divided by the loan payment. Lenders look for 1.0x or more; 1.2x is comfortable.</span></i></th><th>15-yr return<i class="info-tip">?<span class="tip-text">What you would gain over 15 years from rent, paying down the loan and the home's value going up, after your costs.</span></i></th><th></th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
@@ -5793,7 +5895,7 @@ function renderPropertiesList() {
       <div style="overflow-x:auto">
       <table class="prop-table">
         <thead><tr>
-          <th></th><th>Property</th><th>Monthly CF</th><th>CoC return</th><th>15-yr return</th><th></th>
+          <th></th><th>Property</th><th>Monthly CF<i class="info-tip">?<span class="tip-text">What's left from the rent each month after the mortgage, taxes, insurance and other costs.</span></i></th><th>CoC return<i class="info-tip">?<span class="tip-text">Cash-on-cash return: your yearly cash flow divided by the cash you put in (down payment and closing costs).</span></i></th><th>15-yr return<i class="info-tip">?<span class="tip-text">What you would gain over 15 years from rent, paying down the loan and the home's value going up, after your costs.</span></i></th><th></th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
