@@ -3948,9 +3948,9 @@ async function renderPerformancePage() {
   const loanAmt = s.price * (1 - s.down / 100);
   const mRate = (s.rate / 100) / 12;
   const nPay = s.term * 12;
-  const monthlyMortgage = mRate > 0 && loanAmt > 0
-    ? loanAmt * (mRate * Math.pow(1 + mRate, nPay)) / (Math.pow(1 + mRate, nPay) - 1)
-    : 0;
+  const monthlyMortgage = loanAmt <= 0 ? 0
+    : mRate > 0 ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
+    : loanAmt / nPay; // 0% loan: equal payments
   const projMortgageAnnual = monthlyMortgage * 12;
 
   // ── Build chart data ──
@@ -4454,10 +4454,13 @@ async function runROIAnalysis() {
   const price        = parseFloat(document.getElementById('roi-price')?.value) || 0;
   const downPct      = parseFloat(document.getElementById('roi-down')?.value) || 20;
   const term         = parseInt(document.getElementById('roi-term')?.value) || 30;
-  const ratePct      = parseFloat(document.getElementById('roi-rate')?.value) || 7;
+  // Keep a typed 0 (an interest-free loan); only fall back when the box is empty or invalid.
+  let ratePct        = parseFloat(document.getElementById('roi-rate')?.value);
+  if (!isFinite(ratePct) || ratePct < 0) ratePct = 7;
   let vacPct         = parseFloat(document.getElementById('roi-vacancy')?.value);
   if (!isFinite(vacPct) || vacPct < 0) vacPct = 6.6;
-  const expPct       = parseFloat(document.getElementById('roi-expenses')?.value) || 40;
+  let expPct         = parseFloat(document.getElementById('roi-expenses')?.value);
+  if (!isFinite(expPct) || expPct < 0) expPct = 40;
   const hold         = parseInt(document.getElementById('roi-hold')?.value) || 5;
   const rentOverride = parseFloat(document.getElementById('roi-rent-override')?.value) || 0;
   const el           = document.getElementById('roi-results');
@@ -4778,11 +4781,14 @@ function runMortgageAnalysis() {
     overallMsg = 'As a green card holder or naturalized citizen you have access to the full range of conventional mortgage products. You are treated the same as any US citizen for lending purposes.';
     if (credit>=620) loans.push({name:'Conventional Loan (Fannie Mae/Freddie Mac)',rate:'6.5–7.5%',desc:'Standard 30-year fixed mortgage. Best rates available to you.',tags:['Primary & investment','20% down for investment'],ok:true});
     if (credit>=580&&purpose!=='investment') loans.push({name:'FHA Loan',rate:'6.5–7.2%',desc:'3.5% down payment with 580+ credit score. Ideal for primary home purchase.',tags:['Primary home only','3.5% down'],ok:true});
-    loans.push({name:'DSCR Loan',rate:'7.0–8.5%',desc:'For investment properties. Qualification is based on rental income, not your personal income.',tags:['Investment only','No W-2 required'],ok:true});
+    if (purpose!=='primary') loans.push({name:'DSCR Loan',rate:'7.0–8.5%',desc:'For investment properties. Qualification is based on rental income, not your personal income.',tags:['Investment only','No W-2 required'],ok:true});
     // Status must reflect what actually came back. Citizenship alone doesn't qualify
     // anyone — a 500-score applicant gets DSCR only, and the banner must not claim
     // conventional access they don't have.
-    if (credit < 580) {
+    if (credit < 580 && purpose === 'primary') {
+      overallStatus = 'no';
+      overallMsg = 'Your immigration status is not the constraint here — your credit score is. At this score conventional and FHA lenders will decline a primary-home loan. A score of 580 opens FHA (3.5% down) and 620 opens conventional. If you would consider a rental property instead, DSCR financing qualifies on the property\'s rental income rather than your personal credit.';
+    } else if (credit < 580) {
       overallStatus = 'cond';
       overallMsg = 'Your immigration status is not the constraint here — your credit score is. At this score conventional and FHA lenders will decline, but DSCR financing on an investment property qualifies on the property\'s rental income rather than your personal credit. Raising your score above 620 opens the full conventional range.';
     } else if (credit < 620) {
@@ -4814,7 +4820,7 @@ function runMortgageAnalysis() {
     loans.push({name:'Asset Depletion Loan',rate:'8.5–11%',desc:'Qualify based on your liquid savings divided by loan term. Useful for high net worth buyers with limited US income docs.',tags:['High net worth','Liquid assets required'],ok:true});
   }
 
-  if (loans.length===0) { overallStatus='no'; overallMsg='Based on your inputs, conventional lenders are unlikely to approve you right now. Consider building US credit history, obtaining an ITIN, or saving a larger down payment before applying.'; }
+  if (loans.length===0 && visa!=='citizen' && visa!=='greencard') { overallStatus='no'; overallMsg='Based on your inputs, conventional lenders are unlikely to approve you right now. Consider building US credit history, obtaining an ITIN, or saving a larger down payment before applying.'; }
 
   const statusConfig = {
     yes:  {signal:'✓ You qualify', bg:'var(--r-pos)', headline:'You qualify for conventional financing', cls:'yes'},
@@ -4890,7 +4896,7 @@ function renderMortgageLenderCta(targetId, visa) {
   if (!target) return;
   const dismissed = JSON.parse(localStorage.getItem('lv_cta_dismissed') || '[]');
   if (dismissed.includes('dscr-lender')) { target.innerHTML = ''; return; }
-  const visaLabel = visa === 'foreign' ? 'foreign nationals' : visa === 'green' ? 'green card holders' : visa === 'citizen' ? 'US citizens' : 'visa holders';
+  const visaLabel = visa === 'foreign' ? 'foreign nationals' : visa === 'greencard' ? 'green card holders' : visa === 'citizen' ? 'US citizens' : 'visa holders';
   target.innerHTML = `
     <div class="cta-card">
       <div class="cta-card-content">
@@ -5191,9 +5197,9 @@ function computePropertyMetrics(s) {
   const totalCashIn = downAmt + s.closing + s.repairs;
   const mRate = (s.rate/100)/12;
   const nPay = s.term*12;
-  const mortgage = mRate > 0 && loanAmt > 0
-    ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
-    : 0;
+  const mortgage = loanAmt <= 0 ? 0
+    : mRate > 0 ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
+    : loanAmt / nPay; // 0% loan: equal payments
   const pmiMonthly = (s.down/100) < 0.20 ? (loanAmt * 0.007)/12 : 0;
   const effRent = s.rent * (1 - s.vacancy/100);
   const mgmtFee = effRent * (s.mgmt/100);
@@ -5941,9 +5947,9 @@ function interpretDeal(inputs, m, projection) {
   const loanAmt = inputs.price - downAmt;
   const mRate = (inputs.rate/100)/12;
   const nPay = inputs.term*12;
-  const mortgage = mRate > 0 && loanAmt > 0
-    ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
-    : 0;
+  const mortgage = loanAmt <= 0 ? 0
+    : mRate > 0 ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
+    : loanAmt / nPay; // 0% loan: equal payments
   let bal = loanAmt, year1Interest = 0;
   for (let i=0;i<12;i++) { const ii = bal*mRate; year1Interest += ii; bal -= (mortgage - ii); }
   const effRent = inputs.rent * (1 - inputs.vacancy/100);
@@ -6008,9 +6014,9 @@ function buildReportProjection(s) {
   const loanAmt = s.price - downAmt;
   const mRate = (s.rate/100)/12;
   const nPay = s.term*12;
-  const mortgage = mRate > 0 && loanAmt > 0
-    ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
-    : 0;
+  const mortgage = loanAmt <= 0 ? 0
+    : mRate > 0 ? loanAmt * (mRate*Math.pow(1+mRate,nPay)) / (Math.pow(1+mRate,nPay)-1)
+    : loanAmt / nPay; // 0% loan: equal payments
   const capexMonthly = s.price * 0.01 / 12;
   const years = 15;
   const equity = [0]; // equity gain above down payment
@@ -6621,13 +6627,29 @@ function calcCashFlow() {
   const marginalTaxRate = parseFloat(document.getElementById('cf-tax-rate').value)/100;
   // Bail on missing or invalid inputs. Use <=0 (not falsy) so negative numbers don't sneak through.
   if (!(price>0) || !(rent>0)) return;
+  // A cleared down payment or rate box used to turn every figure into $NaN. Ask for it instead
+  // (0 is a valid entry for both: 0% down, or an interest-free family loan).
+  if (!isFinite(downPct) || !isFinite(rate) || downPct < 0 || rate < 0) {
+    const need = [];
+    if (!isFinite(downPct) || downPct < 0) need.push('down payment');
+    if (!isFinite(rate) || rate < 0) need.push('interest rate');
+    document.getElementById('cashflow-results').innerHTML = `
+      <div class="results-placeholder">
+        <div class="icon">⚠️</div>
+        <p style="color:var(--gold)">Please enter the ${need.join(' and ')} to run the analysis (0 is fine).</p>
+      </div>`;
+    return;
+  }
 
   const downAmt   = price * downPct;
   const loanAmt   = price - downAmt;
   const totalCashIn = downAmt + closing + repairs;
   const mRate     = rate/12;
   const nPayments = term*12;
-  const mortgage  = loanAmt * (mRate*Math.pow(1+mRate,nPayments)) / (Math.pow(1+mRate,nPayments)-1);
+  // At 0% interest the standard formula divides 0 by 0, so split the loan evenly instead.
+  const mortgage  = loanAmt <= 0 ? 0
+                  : mRate > 0 ? loanAmt * (mRate*Math.pow(1+mRate,nPayments)) / (Math.pow(1+mRate,nPayments)-1)
+                  : loanAmt / nPayments;
 
   // PMI: applies when down payment < 20%. Industry typical 0.5–1.0% of loan balance/yr; using 0.7%.
   const pmiRate   = 0.007;
@@ -7998,7 +8020,7 @@ function _analyzeComps(listPrice, comps, propSqft) {
   } else if (myPpsf > ppsf_high * 1.05) {
     verdict = `At $${Math.round(myPpsf)}/sqft the home is priced above every comparable sale. This is the primary drag on days on market. A reduction to the ${_fmtPrice(sweetLow)}–${_fmtPrice(sweetHigh)} range would align with comp data.`;
   } else if (myPpsf > ppsf_high) {
-    verdict = `At $${Math.round(myPpsf)}/sqft the home is at the top of the comp range ($${ppsf_low}–$${ppsf_high}/sqft). A modest price trim would move it into the competitive sweet spot.`;
+    verdict = `At $${Math.round(myPpsf)}/sqft the home is just above the top of the comp range ($${ppsf_low}–$${ppsf_high}/sqft). A modest price trim would move it into the competitive sweet spot.`;
   } else if (myPpsf >= ppsf_low) {
     verdict = `Pricing is within the comp range ($${ppsf_low}–$${ppsf_high}/sqft). The issue may be presentation, not price.`;
   } else {
@@ -8074,7 +8096,9 @@ function _buildQuickRef(listPrice, compA, rentalA, dom, propSqft) {
     ppsfAction = 'See comp table';
   } else if (myPpsf > compA.ppsf_high * 1.05) {
     ppsfAction = 'Above range — price is a drag';
-  } else if (myPpsf < compA.ppsf_low * 0.95) {
+  } else if (myPpsf > compA.ppsf_high) {
+    ppsfAction = 'Just above range — small trim';
+  } else if (myPpsf < compA.ppsf_low) {
     ppsfAction = 'Below range — verify condition';
   } else {
     ppsfAction = 'Within range';
